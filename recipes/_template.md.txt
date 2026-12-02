@@ -1,0 +1,25 @@
+---
+title: Recipe Name
+source: Where it came from (book, site, person)
+source_url: https://example.com/recipe
+servings: 4
+time: 45 min
+tags: [dinner, vegetarian]
+added: 2026-12-02
+---
+
+One or two lines about the dish.
+
+## Ingredients
+### Main
+- 1 lb something
+- 2 tbsp something else
+### Sauce
+- 1/2 cup something
+
+## Steps
+1. First step.
+2. Second step.
+
+## Notes
+- Anything worth remembering.

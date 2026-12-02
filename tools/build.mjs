@@ -1,0 +1,118 @@
+// Builds recipes.json from the Markdown files in recipes/.
+// No dependencies: run with `node tools/build.mjs`.
+// Exits non-zero (and names the file) if a recipe is malformed, so a bad
+// recipe never reaches the site.
+
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, dirname, basename } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const dir = join(root, "recipes");
+
+// Frontmatter: `key: value` lines; `[a, b]` is a list; quotes are optional.
+function parseFrontmatter(text, file) {
+  const data = {};
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const i = line.indexOf(":");
+    if (i < 1) throw new Error(`${file}: bad frontmatter line "${line}"`);
+    const key = line.slice(0, i).trim();
+    let value = line.slice(i + 1).trim();
+    if (value.startsWith("[") && value.endsWith("]")) {
+      value = value
+        .slice(1, -1)
+        .split(",")
+        .map((s) => unquote(s.trim()))
+        .filter(Boolean);
+    } else {
+      value = unquote(value);
+      if (/^\d+(\.\d+)?$/.test(value)) value = Number(value);
+    }
+    data[key] = value;
+  }
+  return data;
+}
+
+function unquote(s) {
+  return s.replace(/^(['"])(.*)\1$/, "$2");
+}
+
+// Body: an intro paragraph, then `## Ingredients`, `## Steps`, `## Notes`.
+// `### Sub-heading` inside Ingredients starts a group (e.g. "Dressing").
+function parseBody(text, file) {
+  const sections = {};
+  let current = "intro";
+  sections[current] = [];
+  for (const raw of text.split("\n")) {
+    const h2 = raw.match(/^##\s+(.+?)\s*$/);
+    if (h2) {
+      current = h2[1].toLowerCase();
+      sections[current] = [];
+      continue;
+    }
+    sections[current].push(raw);
+  }
+
+  const ingredients = [];
+  let group = null;
+  for (const line of sections["ingredients"] || []) {
+    const h3 = line.match(/^###\s+(.+?)\s*$/);
+    if (h3) {
+      group = h3[1];
+      continue;
+    }
+    const item = line.match(/^\s*[-*]\s+(.+)$/);
+    if (item) ingredients.push({ text: item[1].trim(), group });
+  }
+
+  const steps = [];
+  for (const line of sections["steps"] || []) {
+    const m = line.match(/^\s*(?:\d+[.)]|[-*])\s+(.+)$/);
+    if (m) steps.push(m[1].trim());
+    else if (line.trim() && steps.length) steps[steps.length - 1] += " " + line.trim();
+  }
+
+  const notes = (sections["notes"] || [])
+    .map((l) => l.replace(/^\s*[-*]\s+/, "").trim())
+    .filter(Boolean);
+
+  if (!ingredients.length) throw new Error(`${file}: no "## Ingredients" list`);
+  if (!steps.length) throw new Error(`${file}: no "## Steps" list`);
+
+  return {
+    intro: (sections["intro"] || []).join("\n").trim(),
+    ingredients,
+    steps,
+    notes,
+  };
+}
+
+const recipes = [];
+for (const name of readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
+  const file = join("recipes", name);
+  const text = readFileSync(join(dir, name), "utf8").replace(/\r\n/g, "\n");
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) throw new Error(`${file}: missing --- frontmatter ---`);
+  const meta = parseFrontmatter(m[1], file);
+  if (!meta.title) throw new Error(`${file}: missing title`);
+  const slug = basename(name, ".md");
+  recipes.push({
+    slug,
+    title: meta.title,
+    source: meta.source || "",
+    source_url: meta.source_url || "",
+    servings: typeof meta.servings === "number" ? meta.servings : null,
+    time: meta.time ? String(meta.time) : "",
+    tags: Array.isArray(meta.tags) ? meta.tags : meta.tags ? [String(meta.tags)] : [],
+    rating: typeof meta.rating === "number" ? meta.rating : null,
+    made: Array.isArray(meta.made) ? meta.made : meta.made ? [String(meta.made)] : [],
+    added: meta.added ? String(meta.added) : "",
+    ...parseBody(m[2], file),
+  });
+}
+
+recipes.sort((a, b) => a.title.localeCompare(b.title));
+writeFileSync(join(root, "recipes.json"), JSON.stringify(recipes, null, 1) + "\n");
+console.log(`Built recipes.json with ${recipes.length} recipe(s).`);
