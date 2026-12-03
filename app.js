@@ -115,10 +115,10 @@ function renderRecipe(slug) {
         ${r.source ? `<p class="source">From ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(r.source)}</a>` : esc(r.source)}</p>` : ""}
         ${r.intro ? `<p class="intro">${esc(r.intro)}</p>` : ""}
         <div class="tools">
-          ${r.servings ? `<div class="scaler" role="group" aria-label="Servings">
-            <button data-s="-1" aria-label="Fewer servings">−</button>
-            <span><strong>${formatNumber(servings)}</strong> servings${servings !== base ? ` <button class="link" data-s="reset">reset</button>` : ""}</span>
-            <button data-s="1" aria-label="More servings">+</button>
+          ${r.servings ? `<div class="scaler" role="group" aria-label="Amount">
+            <button data-s="-1" aria-label="Less">−</button>
+            <span><strong>${formatNumber(servings)}</strong> ${esc(r.unit || "servings")}${servings !== base ? ` <button class="link" data-s="reset">reset</button>` : ""}</span>
+            <button data-s="1" aria-label="More">+</button>
           </div>` : ""}
           ${"wakeLock" in navigator ? `<button class="chip ${wakeLock ? "on" : ""}" id="wake">${wakeLock ? "Screen stays on" : "Keep screen on"}</button>` : ""}
         </div>
@@ -136,7 +136,7 @@ function renderRecipe(slug) {
         const v = b.dataset.s;
         if (v === "reset") servings = base;
         else {
-          const step = base >= 4 ? 1 : 0.5;
+          const step = base >= 12 ? base / 4 : base >= 4 ? 1 : 0.5;
           servings = Math.max(step, servings + Number(v) * step);
         }
         draw();

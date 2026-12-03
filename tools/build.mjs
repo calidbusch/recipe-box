@@ -104,6 +104,7 @@ for (const name of readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
     source: meta.source || "",
     source_url: meta.source_url || "",
     servings: typeof meta.servings === "number" ? meta.servings : null,
+    unit: meta.unit ? String(meta.unit) : "servings",
     time: meta.time ? String(meta.time) : "",
     tags: Array.isArray(meta.tags) ? meta.tags : meta.tags ? [String(meta.tags)] : [],
     rating: typeof meta.rating === "number" ? meta.rating : null,

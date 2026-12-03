@@ -1,7 +1,7 @@
 // Offline support. App files are served cache-first; recipes.json is
 // network-first so new recipes show up as soon as you're online.
 // Bump VERSION when app files change so phones pick up the new version.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `recipe-box-${VERSION}`;
 const APP_FILES = ["./", "index.html", "app.js", "scale.js", "styles.css", "manifest.webmanifest", "icons/icon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png"];
 

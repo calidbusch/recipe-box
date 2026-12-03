@@ -18,4 +18,8 @@ assert.equal(s("1/2 tbsp gochugaru (or 1/4 tsp cayenne plus 1 tsp paprika)", 2),
 assert.equal(s("2 (14 oz) cans tomatoes", 2), "4 (14 oz) cans tomatoes");
 assert.equal(s("Salt to taste", 2), "Salt to taste");
 assert.equal(s("3 tbsp oil", 1), "3 tbsp oil");
+assert.equal(s("1/2 cup (55 grams) crumbled feta cheese", 2), "1 cup (110 grams) crumbled feta cheese");
+assert.equal(s("1 1/4 cup (about 70 grams) breadcrumbs", 2), "2½ cup (about 140 grams) breadcrumbs");
+assert.equal(s("1 28-ounce (795 grams) can of crushed tomatoes", 2), "2 28-ounce (795 grams) can of crushed tomatoes");
+assert.equal(s("3 to 8 tablespoons water", 0.5), "1½ to 4 tablespoons water");
 console.log("scale tests passed");
