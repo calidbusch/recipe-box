@@ -1,5 +1,106 @@
 [
  {
+  "slug": "thai-turkey-zucchini-meatballs",
+  "title": "30 Minute Thai Turkey Zucchini Meatballs",
+  "source": "DVO meal plan (from iFoodReal)",
+  "source_url": "https://www.dvo.com/newsletter/weekly/2014/06-13-123/meal3.html",
+  "servings": 28,
+  "unit": "meatballs",
+  "time": "30 min",
+  "tags": [
+   "dinner",
+   "turkey",
+   "meatballs",
+   "thai",
+   "freezer-friendly"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-03",
+  "intro": "Skillet meatballs in a red curry coconut sauce, ready in 30 minutes. Shredded zucchini keeps lean turkey juicy.",
+  "ingredients": [
+   {
+    "text": "2 lbs ground turkeys, extra lean (or use ground beef)",
+    "group": "Meatballs"
+   },
+   {
+    "text": "1 cup zucchini, shredded & liquid squeezed out",
+    "group": "Meatballs"
+   },
+   {
+    "text": "1 Tbsp fish sauce",
+    "group": "Meatballs"
+   },
+   {
+    "text": "1/4 cup green onions, finely chopped",
+    "group": "Meatballs"
+   },
+   {
+    "text": "2 Tbsps basil, finely chopped",
+    "group": "Meatballs"
+   },
+   {
+    "text": "2 tsps fresh ginger, grated",
+    "group": "Meatballs"
+   },
+   {
+    "text": "2 garlic cloves, grated",
+    "group": "Meatballs"
+   },
+   {
+    "text": "1 tsp red curry paste",
+    "group": "Meatballs"
+   },
+   {
+    "text": "2 Tbsps coconut milk, light (canned)",
+    "group": "Meatballs"
+   },
+   {
+    "text": "1/8 tsp red hot chili pepper flakes",
+    "group": "Meatballs"
+   },
+   {
+    "text": "cooking spray",
+    "group": "Meatballs"
+   },
+   {
+    "text": "1 1/2 cups coconut milk, light (canned)",
+    "group": "Sauce"
+   },
+   {
+    "text": "3 Tbsps tomato paste",
+    "group": "Sauce"
+   },
+   {
+    "text": "1 tsp red curry paste",
+    "group": "Sauce"
+   },
+   {
+    "text": "1 tsp fish sauce",
+    "group": "Sauce"
+   },
+   {
+    "text": "1/8 tsp red hot chili pepper flakes, or to taste",
+    "group": "Sauce"
+   },
+   {
+    "text": "5 - 6 kaffir limes leaves (optional)",
+    "group": "Sauce"
+   }
+  ],
+  "steps": [
+   "Mix all the meatball ingredients well by hand. Roll into 28 meatballs, a heaping tablespoon each, and set them on a plate.",
+   "Whisk the sauce ingredients together in a small bowl.",
+   "Heat a large skillet (12 inches or bigger) on high and coat with cooking spray. Brown the meatballs 2 to 3 minutes; they don't need to cook through.",
+   "Pour in the sauce, turn the heat to medium and simmer uncovered 15 minutes.",
+   "Serve warm over brown rice or rice noodles, topped with cilantro and green onions."
+  ],
+  "notes": [
+   "Serves 7 (4 meatballs each).",
+   "Keeps 3 days in the fridge, covered, or 3 months frozen in an airtight container."
+  ]
+ },
+ {
   "slug": "baked-creamy-chicken-taquitos",
   "title": "Baked Creamy Chicken Taquitos",
   "source": "Chef in Training (from Our Best Bites)",
@@ -154,6 +255,92 @@
    "Makes 9 to 10 roll-ups.",
    "You can brown them on a griddle or in a skillet instead of broiling.",
    "The original gives no oven temperature or times; broil is the only setting."
+  ]
+ },
+ {
+  "slug": "drunken-chicken-marsala",
+  "title": "Drunken Chicken Marsala with Tomatoes",
+  "source": "Pinch of Yum (Lindsay Ostrom)",
+  "source_url": "https://pinchofyum.com/drunken-chicken-marsala-with-tomatoes",
+  "servings": 4,
+  "unit": "servings",
+  "time": "1 hr",
+  "tags": [
+   "dinner",
+   "chicken",
+   "italian",
+   "company"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-03",
+  "intro": "Pan-fried chicken in a creamy mushroom Marsala sauce, finished with cherry tomatoes. Good enough for a dinner party.",
+  "ingredients": [
+   {
+    "text": "16 ounces fresh crimini mushrooms, sliced",
+    "group": "Sauce"
+   },
+   {
+    "text": "3 tablespoons butter, divided",
+    "group": "Sauce"
+   },
+   {
+    "text": "2 cloves garlic, minced",
+    "group": "Sauce"
+   },
+   {
+    "text": "1 cup dry Marsala wine",
+    "group": "Sauce"
+   },
+   {
+    "text": "1 teaspoon cornstarch dissolved in 1 tablespoon cold water",
+    "group": "Sauce"
+   },
+   {
+    "text": "2 tablespoons heavy cream",
+    "group": "Sauce"
+   },
+   {
+    "text": "1/2 teaspoon salt (more to taste)",
+    "group": "Sauce"
+   },
+   {
+    "text": "1 1/2 – 2 lbs. boneless skinless chicken breasts",
+    "group": "Chicken"
+   },
+   {
+    "text": "1 tablespoon olive oil",
+    "group": "Chicken"
+   },
+   {
+    "text": "1/3 cup flour",
+    "group": "Chicken"
+   },
+   {
+    "text": "1 teaspoon all purpose seasoning + a pinch of salt and pepper",
+    "group": "Chicken"
+   },
+   {
+    "text": "1–2 cups cherry tomatoes",
+    "group": "Chicken"
+   },
+   {
+    "text": "fresh parsley",
+    "group": "Chicken"
+   }
+  ],
+  "steps": [
+   "Melt 1 tablespoon of the butter in a medium or large saucepan over medium heat. Cook the mushrooms 8 to 10 minutes, until golden brown.",
+   "Add the garlic and Marsala and simmer gently, stirring now and then, 15 to 20 minutes to reduce the wine.",
+   "Stir in the cornstarch mixture, cream and salt. The sauce should start to thicken a little.",
+   "Meanwhile, pound the chicken to about 1 inch thick so it cooks evenly. Cut into single-serving pieces if needed.",
+   "Mix the flour, seasoning, salt and pepper in a shallow bowl. Coat the chicken and shake off the excess.",
+   "Heat the remaining 2 tablespoons butter with the olive oil in a large skillet over medium-high heat. Cook the chicken a few minutes per side until golden and cooked through.",
+   "Pour the mushroom sauce over the chicken, scatter the tomatoes on top and simmer until the tomatoes soften. Serve with parsley."
+  ],
+  "notes": [
+   "Serves 4 to 5.",
+   "A reader tip: add 2 to 3 tablespoons minced shallot with the mushrooms."
   ]
  },
  {
@@ -409,6 +596,91 @@
   ]
  },
  {
+  "slug": "lemon-lime-salmon-veggie-saute",
+  "title": "Lemon-Lime Salmon with Veggie Saute",
+  "source": "Magazine clipping (reader recipe by Brian Hill, West Hollywood, CA)",
+  "source_url": "",
+  "servings": 6,
+  "unit": "servings",
+  "time": "30 min",
+  "tags": [
+   "dinner",
+   "salmon",
+   "fish",
+   "vegetables",
+   "healthy"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-03",
+  "intro": "Salmon baked in lemon and lime juice, served with a quick saute of peppers, onion, corn, mushrooms and asparagus. From a magazine clipping Cali scanned.",
+  "ingredients": [
+   {
+    "text": "6 salmon fillets (4 oz. each)",
+    "group": "Salmon"
+   },
+   {
+    "text": "⅓ cup lemon juice",
+    "group": "Salmon"
+   },
+   {
+    "text": "⅓ cup lime juice",
+    "group": "Salmon"
+   },
+   {
+    "text": "1 tsp. seafood seasoning",
+    "group": "Salmon"
+   },
+   {
+    "text": "¼ tsp. salt",
+    "group": "Salmon"
+   },
+   {
+    "text": "2 medium sweet red peppers, sliced",
+    "group": "Veggie saute"
+   },
+   {
+    "text": "2 medium sweet yellow peppers, sliced",
+    "group": "Veggie saute"
+   },
+   {
+    "text": "1 large red onion, halved and sliced",
+    "group": "Veggie saute"
+   },
+   {
+    "text": "2 tsp. olive oil",
+    "group": "Veggie saute"
+   },
+   {
+    "text": "1 pkg. (10 oz.) frozen corn, thawed",
+    "group": "Veggie saute"
+   },
+   {
+    "text": "2 cups baby portobello mushrooms, halved",
+    "group": "Veggie saute"
+   },
+   {
+    "text": "2 cups cut fresh asparagus (1-in. pieces)",
+    "group": "Veggie saute"
+   },
+   {
+    "text": "2 Tbsp. minced fresh tarragon or 2 tsp. dried tarragon",
+    "group": "Veggie saute"
+   }
+  ],
+  "steps": [
+   "Heat the oven to 425°F. Put the salmon in a 13x9-inch baking dish, pour the lemon and lime juice over it and sprinkle with the seafood seasoning and salt.",
+   "Bake uncovered 10 to 15 minutes, until the fish flakes easily with a fork.",
+   "Meanwhile, coat a large nonstick skillet with cooking spray, add the olive oil and saute the peppers and onion 3 minutes.",
+   "Add the corn, mushrooms and asparagus and cook 3 to 4 minutes more, until crisp-tender.",
+   "Stir in the tarragon and serve the vegetables with the salmon."
+  ],
+  "notes": [
+   "One serving is 1 fillet with 1¼ cups vegetables, 329 calories.",
+   "Your handwritten notes scale it to 4 servings. Set the servings to 4 in the app and it does the math."
+  ]
+ },
+ {
   "slug": "skillet-shepherds-pie",
   "title": "Skillet Shepherd's Pie",
   "source": "Laura's Sweet Spot (Cook's Illustrated recipe)",
@@ -530,6 +802,109 @@
   "notes": [
    "The baking soda soak keeps the lean beef tender; don't skip the 20 minutes.",
    "The blog says it's tedious but a keeper."
+  ]
+ },
+ {
+  "slug": "spinach-fatayer",
+  "title": "Spinach Pastry Triangles (Fatayer Sabanekh)",
+  "source": "Chef in Disguise (Sawsan Abu Farha)",
+  "source_url": "https://chefindisguise.com/2013/01/22/spinach-pastry-triangle-fatayer-sabanekh/",
+  "servings": null,
+  "unit": "servings",
+  "time": "about 2 hr (1 hr rise)",
+  "tags": [
+   "baking",
+   "spinach",
+   "vegetarian",
+   "middle-eastern",
+   "appetizer"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-03",
+  "intro": "Soft yogurt-dough triangles stuffed with a tangy spinach, onion and sumac filling. The author says a batch makes about 15 to 20, depending on size.",
+  "ingredients": [
+   {
+    "text": "4 1/2 cups of all-purpose flour",
+    "group": "Dough"
+   },
+   {
+    "text": "1/2 cup of yogurt",
+    "group": "Dough"
+   },
+   {
+    "text": "1/4 cup (4 tablespoons) olive oil",
+    "group": "Dough"
+   },
+   {
+    "text": "pinch of salt",
+    "group": "Dough"
+   },
+   {
+    "text": "one sachet (2 1/2 teaspoons) dried yeast",
+    "group": "Dough"
+   },
+   {
+    "text": "1 teaspoon sugar",
+    "group": "Dough"
+   },
+   {
+    "text": "1 cup warm water (see notes) (divided into 1/4 cup for proofing the yeast and 3/4 for kneading the dough)",
+    "group": "Dough"
+   },
+   {
+    "text": "1 kg fresh spinach (or 500 g frozen spinach with the water squeezed out)(See notes)",
+    "group": "Filling"
+   },
+   {
+    "text": "1 medium onion finely chopped",
+    "group": "Filling"
+   },
+   {
+    "text": "1 green onion finely chopped",
+    "group": "Filling"
+   },
+   {
+    "text": "2 tablespoons olive oil",
+    "group": "Filling"
+   },
+   {
+    "text": "1/2 teaspoon black pepper",
+    "group": "Filling"
+   },
+   {
+    "text": "2 teaspoon salt",
+    "group": "Filling"
+   },
+   {
+    "text": "1 tablespoon sumac (optional)",
+    "group": "Filling"
+   },
+   {
+    "text": "2-4 tablespoons lemon juice or 1/2 teaspoon citric acid or (depending on how tart you like the filling to be) See notes",
+    "group": "Filling"
+   }
+  ],
+  "steps": [
+   "Stir the yeast and sugar into 1/4 cup of the warm water and let it sit 10 to 15 minutes, until foamy.",
+   "In a large bowl, rub the salt and olive oil into the flour with your fingers, then mix in the yogurt.",
+   "Add the yeast mixture, then add the remaining water a little at a time, kneading until the dough is smooth.",
+   "Oil the bowl, cover and let the dough rise about 1 hour, until doubled.",
+   "Meanwhile make the filling. Frozen spinach: thaw it and squeeze it very dry. Fresh spinach: chop it, wilt it over medium-low heat 2 to 5 minutes, let it cool, then squeeze it very dry.",
+   "Mix the onion and green onion into the spinach.",
+   "Wait until just before you fill the dough to add the olive oil, lemon juice (or citric acid), salt, pepper and sumac. Added earlier, they draw out water and make the filling soggy.",
+   "Heat the oven to 220°C (about 425°F) and grease your baking sheets.",
+   "Cut the dough into egg-sized pieces and roll each into a circle. Put 1 to 2 tablespoons of filling in the middle.",
+   "Pinch two sides together, then bring up the third side to make a triangle. Seal the seams well, flouring your fingertips if the dough is sticky.",
+   "Bake on the middle rack until the bottoms are golden, then switch to the broiler briefly until the tops are golden too.",
+   "Cool on a rack under a dry kitchen towel so they stay soft."
+  ],
+  "notes": [
+   "The dough may need an extra 1/4 to 1/2 cup of water.",
+   "The author updated the oven temperature to 220°C; the original post said 270°C.",
+   "You can swap part of the spinach for oregano, collards or kale.",
+   "Citric acid keeps the filling less soggy than lemon juice. Adjust the acid and sumac to taste.",
+   "Make them small for guests or larger for a meal."
   ]
  }
 ]

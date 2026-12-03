@@ -2,7 +2,8 @@
 // Handles whole numbers, decimals, fractions, mixed numbers, unicode
 // fractions (½) and ranges (2-3). Only the leading quantity and later
 // quantities followed by a unit ("or 1/4 tsp cayenne", "(55 grams)") change;
-// a package size in parentheses like "2 (14 oz) cans" is left alone.
+// a package or piece size in parentheses like "2 (14 oz) cans" or
+// "6 fillets (4 oz. each)" is left alone.
 
 const UNICODE_FRACTIONS = { "½": 0.5, "⅓": 1 / 3, "⅔": 2 / 3, "¼": 0.25, "¾": 0.75, "⅛": 0.125, "⅜": 0.375, "⅝": 0.625, "⅞": 0.875 };
 const UNITS = "tsp|teaspoons?|tbsp|tablespoons?|cups?|c|oz|ounces?|lbs?|pounds?|g|grams?|kg|ml|l|liters?|litres?|cloves?|cans?|sticks?|pinch(?:es)?|quarts?|qt|pints?|pt";
@@ -10,7 +11,7 @@ const NUM = "(?:\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d*\\.?\\d+\\s*[½⅓⅔¼¾⅛
 const RANGE = `${NUM}(?:\\s*(?:-|–|to)\\s*${NUM})?`;
 const LEADING = new RegExp(`^${RANGE}`);
 const WITH_UNIT = new RegExp(`([\\s(])(${RANGE})(?=\\s*(?:${UNITS})\\b)`, "gi");
-const PACKAGE = /\b(?:cans?|jars?|packages?|pkgs?|box(?:es)?|bags?|cartons?|bottles?)\b/i;
+const PACKAGE = /\b(?:cans?|jars?|packages?|pkgs?|box(?:es)?|bags?|cartons?|bottles?)\b|\beach\)/i;
 
 export function parseNumber(s) {
   s = s.trim();

@@ -1,6 +1,6 @@
 # Recipe Box
 
-Cali's private recipe collection: a small website that also installs on a phone like an app. No frameworks, no dependencies, no cost.
+Cali's recipe collection: a small website that also installs on a phone like an app. No frameworks, no dependencies, no cost.
 
 - `recipes/` — one Markdown file per recipe (the real data).
 - `recipes.json` — built from `recipes/` by `node tools/build.mjs`. Committed, so any static host can serve the site as-is.
@@ -21,21 +21,11 @@ Easiest: send Claude a screenshot (NYT Cooking, an Instagram caption), a photo o
 
 By hand: copy `recipes/_template.md.txt` to `recipes/<short-name>.md`, fill it in, run `node tools/build.mjs`, commit both the recipe and `recipes.json`.
 
-Recipes copied from cookbooks or paid sites stay in this private repo for personal use. Keep the repo private.
+This repo and site are public. Ingredient lists are copied as written; steps are always rewritten in our own words, with the source credited. Don't commit photos or scans of cookbook or magazine pages.
 
-## Hosting privately
+## Hosting
 
-Free GitHub Pages needs a public repo, and even on paid plans a Pages site is open to anyone with the link unless you're on GitHub Enterprise. So the plan is:
-
-1. **Cloudflare Pages** (free) builds and serves the site straight from this private repo.
-   - Create a Cloudflare account, then Workers & Pages → Create → Pages → Connect to Git → pick `recipe-box`.
-   - Framework preset: None. Build command: `node tools/build.mjs`. Build output directory: `/`.
-   - Production branch: `main`.
-2. **Cloudflare Access** (Zero Trust free plan, up to 50 users) puts a login in front of the site.
-   - Zero Trust → Access → Applications → Add → Self-hosted, domain = the `*.pages.dev` address.
-   - Policy: Allow, Emails = your address (and Tony's if you want).
-   - Login method: one-time PIN by email (default) or Google.
-   - Also protect preview deployments, or turn previews off, so branch builds aren't public.
+The site runs on free GitHub Pages from the `main` branch, folder `/`. `.nojekyll` makes Pages serve the files as they are. Every push to `main` republishes it within a minute or two.
 
 ## Installing on a phone
 

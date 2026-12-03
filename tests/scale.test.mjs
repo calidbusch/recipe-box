@@ -22,4 +22,7 @@ assert.equal(s("1/2 cup (55 grams) crumbled feta cheese", 2), "1 cup (110 grams)
 assert.equal(s("1 1/4 cup (about 70 grams) breadcrumbs", 2), "2½ cup (about 140 grams) breadcrumbs");
 assert.equal(s("1 28-ounce (795 grams) can of crushed tomatoes", 2), "2 28-ounce (795 grams) can of crushed tomatoes");
 assert.equal(s("3 to 8 tablespoons water", 0.5), "1½ to 4 tablespoons water");
+assert.equal(s("6 salmon fillets (4 oz. each)", 2/3), "4 salmon fillets (4 oz. each)");
+assert.equal(s("1 pkg. (10 oz.) frozen corn, thawed", 2), "2 pkg. (10 oz.) frozen corn, thawed");
+assert.equal(s("2 Tbsp. minced fresh tarragon or 2 tsp. dried tarragon", 0.5), "1 Tbsp. minced fresh tarragon or 1 tsp. dried tarragon");
 console.log("scale tests passed");

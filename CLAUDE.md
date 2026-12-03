@@ -1,6 +1,6 @@
 # CLAUDE.md — Recipe Box
 
-Cali's private recipe app. Keep this repo **private**: recipes copied from cookbooks and paid sites (NYT Cooking) are for personal use only.
+Cali's recipe app. The repo is **public** and the site is served by GitHub Pages from `main`. So: copy ingredient lines as written, always rewrite steps in your own words, credit the source, and never commit photos or scans of cookbook or magazine pages (keep those outside the repo).
 
 ## Adding recipes
 
