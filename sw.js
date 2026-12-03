@@ -2,7 +2,7 @@
 // network-first so new recipes show up as soon as you're online. Photos are
 // cached the first time they're seen.
 // Bump VERSION when app files change so phones pick up the new version.
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE = `recipe-box-${VERSION}`;
 const APP_FILES = ["./", "index.html", "app.js", "scale.js", "grocery.js", "styles.css", "manifest.webmanifest", "icons/icon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png"];
 
