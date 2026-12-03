@@ -1,5 +1,162 @@
 [
  {
+  "slug": "baked-creamy-chicken-taquitos",
+  "title": "Baked Creamy Chicken Taquitos",
+  "source": "Chef in Training (from Our Best Bites)",
+  "source_url": "https://www.chef-in-training.com/baked-creamy-chicken-taquitos/",
+  "servings": 10,
+  "unit": "taquitos",
+  "time": "25 min",
+  "tags": [
+   "dinner",
+   "chicken",
+   "mexican",
+   "freezer-friendly"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-03",
+  "intro": "Quick baked taquitos with a creamy, limey chicken filling. They freeze well for a later dinner.",
+  "ingredients": [
+   {
+    "text": "3 ounces cream cheese softened",
+    "group": null
+   },
+   {
+    "text": "1/4 cup green salsa",
+    "group": null
+   },
+   {
+    "text": "1 Tablespoon fresh lime juice",
+    "group": null
+   },
+   {
+    "text": "1/2 teaspoon ground cumin",
+    "group": null
+   },
+   {
+    "text": "1 teaspoon chili powder",
+    "group": null
+   },
+   {
+    "text": "1/2 teaspoon onion powder",
+    "group": null
+   },
+   {
+    "text": "2 cloves garlic minced",
+    "group": null
+   },
+   {
+    "text": "3 Tablespoons chopped cilantro",
+    "group": null
+   },
+   {
+    "text": "2 Tablespoons sliced green onions",
+    "group": null
+   },
+   {
+    "text": "2 cups shredded, cooked chicken",
+    "group": null
+   },
+   {
+    "text": "1 cup shredded Mexican cheese",
+    "group": null
+   },
+   {
+    "text": "10 small flour tortillas",
+    "group": null
+   },
+   {
+    "text": "cooking spray",
+    "group": null
+   }
+  ],
+  "steps": [
+   "Heat the oven to 425°F.",
+   "In a large bowl, stir the cream cheese, salsa, lime juice, cumin, chili powder, onion powder and garlic until smooth. Stir in the cilantro and green onions, then the chicken and cheese.",
+   "Spoon 2 to 3 tablespoons of filling onto the lower third of a tortilla, roll it up as tightly as you can and set it seam side down on a greased baking sheet. Repeat, leaving space between them.",
+   "Lightly spray the tops with cooking spray.",
+   "Bake 15 to 20 minutes, until crisp and golden."
+  ],
+  "notes": [
+   "The original lists \"servings 10\" without saying how many taquitos; with 10 tortillas it makes about 10."
+  ]
+ },
+ {
+  "slug": "chicken-spinach-roll-ups",
+  "title": "Chicken Spinach Roll-Ups",
+  "source": "Friendly Kitchen (Camille Phillips)",
+  "source_url": "https://friendlykitchen.blogspot.com/2011/09/chicken-spinach-roll-ups.html",
+  "servings": 10,
+  "unit": "roll-ups",
+  "time": "",
+  "tags": [
+   "dinner",
+   "chicken",
+   "spinach"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-03",
+  "intro": "A home version of Zoës Kitchen's spinach roll-ups: chicken, spinach, feta and mozzarella rolled in tortillas and broiled until crisp.",
+  "ingredients": [
+   {
+    "text": "1 Tb. olive oil",
+    "group": null
+   },
+   {
+    "text": "1 lb. chicken cut into small slices",
+    "group": null
+   },
+   {
+    "text": "1/2 medium red onion - diced",
+    "group": null
+   },
+   {
+    "text": "1/2 red pepper - diced",
+    "group": null
+   },
+   {
+    "text": "3 cloves garlic - diced",
+    "group": null
+   },
+   {
+    "text": "1 lb. frozen spinach - thawed and drained",
+    "group": null
+   },
+   {
+    "text": "1 1/2 tsp. salt",
+    "group": null
+   },
+   {
+    "text": "4 oz. feta cheese",
+    "group": null
+   },
+   {
+    "text": "1 cup mozzarella cheese - shredded",
+    "group": null
+   },
+   {
+    "text": "9 to 10 flour tortillas",
+    "group": null
+   }
+  ],
+  "steps": [
+   "Heat the olive oil in a skillet. Add the chicken, onion and red pepper and cook over medium-high heat until the chicken is done and the vegetables are tender.",
+   "Add the garlic and cook 30 seconds to 1 minute.",
+   "Squeeze the thawed spinach dry in cheesecloth or paper towels, then add it with the salt and stir everything together.",
+   "Add the feta and mozzarella and keep cooking until the cheese melts. Take the pan off the heat.",
+   "Spoon about 1/3 cup of filling onto each tortilla and roll it into a tube.",
+   "Set the rolls on a cookie sheet and broil just until the tops brown and the tortillas crisp. Watch them the whole time so they don't burn.",
+   "Cut each roll in half on the diagonal and serve."
+  ],
+  "notes": [
+   "Makes 9 to 10 roll-ups.",
+   "You can brown them on a griddle or in a skillet instead of broiling.",
+   "The original gives no oven temperature or times; broil is the only setting."
+  ]
+ },
+ {
   "slug": "homemade-flour-tortillas",
   "title": "Homemade Flour Tortillas",
   "source": "Food52 (AngelinaLaRue)",
@@ -249,6 +406,130 @@
    "Smitten Kitchen served it with orzo and a Greek salad.",
    "Pressure cooker version: chop more coarsely, make the sauce in the cooker, add the raw meatballs and cook at high pressure for 5 minutes.",
    "Smitten Kitchen adapted it from a New York Times recipe."
+  ]
+ },
+ {
+  "slug": "skillet-shepherds-pie",
+  "title": "Skillet Shepherd's Pie",
+  "source": "Laura's Sweet Spot (Cook's Illustrated recipe)",
+  "source_url": "https://laurassweetspot.com/2013/05/16/shepherds-pie-2/",
+  "servings": 6,
+  "unit": "servings",
+  "time": "",
+  "tags": [
+   "dinner",
+   "beef",
+   "potatoes",
+   "one-pan"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-03",
+  "intro": "Cook's Illustrated's skillet shepherd's pie: beef tenderized with baking soda, a mushroom and Madeira gravy, and a piped mashed-potato top browned under the broiler.",
+  "ingredients": [
+   {
+    "text": "1½ lbs 93% lean ground beef",
+    "group": "Beef"
+   },
+   {
+    "text": "2 Tb plus 2 tsp water",
+    "group": "Beef"
+   },
+   {
+    "text": "salt and pepper",
+    "group": "Beef"
+   },
+   {
+    "text": "½ tsp baking soda",
+    "group": "Beef"
+   },
+   {
+    "text": "2½ lbs russet potatoes, peeled and cut into 1-inch chunks",
+    "group": "Potatoes"
+   },
+   {
+    "text": "4 Tb unsalted butter, melted",
+    "group": "Potatoes"
+   },
+   {
+    "text": "½ cup milk",
+    "group": "Potatoes"
+   },
+   {
+    "text": "1 large egg yolk",
+    "group": "Potatoes"
+   },
+   {
+    "text": "8 scallions, green parts only, sliced thin",
+    "group": "Potatoes"
+   },
+   {
+    "text": "2 tsp vegetable oil",
+    "group": "Filling"
+   },
+   {
+    "text": "1 onion, chopped",
+    "group": "Filling"
+   },
+   {
+    "text": "4 ounces white mushrooms, trimmed and chopped",
+    "group": "Filling"
+   },
+   {
+    "text": "1 Tb tomato paste",
+    "group": "Filling"
+   },
+   {
+    "text": "2 garlic cloves, minced",
+    "group": "Filling"
+   },
+   {
+    "text": "2 Tb Madeira or ruby port",
+    "group": "Filling"
+   },
+   {
+    "text": "2 Tb all purpose flour",
+    "group": "Filling"
+   },
+   {
+    "text": "1¼ cups beef broth",
+    "group": "Filling"
+   },
+   {
+    "text": "2 tsp worcestershire sauce",
+    "group": "Filling"
+   },
+   {
+    "text": "2 sprigs fresh thyme",
+    "group": "Filling"
+   },
+   {
+    "text": "1 bay leaf",
+    "group": "Filling"
+   },
+   {
+    "text": "2 carrots, peeled and chopped",
+    "group": "Filling"
+   },
+   {
+    "text": "2 tsp cornstarch",
+    "group": "Filling"
+   }
+  ],
+  "steps": [
+   "Mix the beef with 2 Tb of the water, 1 tsp salt, ¼ tsp pepper and the baking soda until well combined. Let sit 20 minutes.",
+   "Meanwhile, put the potatoes in a medium saucepan with water just to cover and 1 Tb salt. Bring to a boil over high heat, then simmer over medium-low 8 to 10 minutes, until a paring knife slides in easily.",
+   "Drain, return the potatoes to the pan and shake over low heat about 1 minute to dry. Off the heat, mash well and stir in the melted butter. Whisk the milk and egg yolk together and stir them in, then the scallion greens. Season with salt and pepper, cover and set aside.",
+   "Heat the oil in a broiler-safe 10-inch skillet over medium heat until shimmering. Add the onion, mushrooms, ½ tsp salt and ¼ tsp pepper and cook, stirring now and then, 4 to 6 minutes, until starting to soften and brown bits form.",
+   "Stir in the tomato paste and garlic and cook about 2 minutes, until the bottom of the pan is dark brown. Add the Madeira and scrape up the browned bits until it evaporates, about 1 minute. Stir in the flour and cook 1 minute.",
+   "Add the broth, Worcestershire, thyme, bay leaf and carrots and bring to a boil, scraping the pan. Turn to medium-low, add the beef in 2-inch chunks and bring to a gentle simmer. Cover and cook 10 to 12 minutes, breaking up the beef with two forks halfway through.",
+   "Stir the cornstarch into the remaining 2 tsp water, add it to the filling and simmer 30 seconds. Remove the thyme and bay leaf and season with salt and pepper.",
+   "Set an oven rack 5 inches from the broiler and heat the broiler. Spoon the potatoes into a zipper-lock bag, snip a 1-inch corner and pipe them over the filling to cover it. Smooth with a spoon, then make ridges with a fork.",
+   "Set the skillet on a rimmed baking sheet and broil 10 to 15 minutes, until the potatoes are golden and crusty and the filling bubbles. Let cool 10 minutes before serving."
+  ],
+  "notes": [
+   "The baking soda soak keeps the lean beef tender; don't skip the 20 minutes.",
+   "The blog says it's tedious but a keeper."
   ]
  }
 ]
