@@ -14,6 +14,12 @@ Cali's recipe collection: a small website that also installs on a phone like an 
 - Tick off ingredients as you go; tap a step to highlight where you are.
 - "Keep screen on" while cooking (where the phone supports it).
 - Light and dark themes follow the phone. Works offline once opened.
+- Photos: a thumbnail in the list and a big photo on the recipe, from `photos/<recipe>.jpg`.
+- "My notes": your own tweaks, in their own box apart from the original recipe.
+- Quick filters: 30 minutes or less, freezer-friendly.
+- Grocery list: add recipes (at the amount you scaled to) and get one combined list to tick off or copy into Notes.
+- Plan: put recipes on the next 14 days, then send the next 7 days to the grocery list.
+- The grocery list and plan are saved on each phone, not shared between devices.
 
 ## Adding a recipe
 
@@ -34,8 +40,8 @@ The site runs on free GitHub Pages from the `main` branch, folder `/`. `.nojekyl
 
 ## Updating the app
 
-When `app.js`, `scale.js`, `styles.css` or `index.html` change, bump `VERSION` in `sw.js` so installed copies pick up the change.
+When `app.js`, `scale.js`, `grocery.js`, `styles.css` or `index.html` change, bump `VERSION` in `sw.js` so installed copies pick up the change.
 
 ## Tests
 
-`node tests/scale.test.mjs` checks the servings scaler.
+`node tests/scale.test.mjs` checks the servings scaler; `node tests/grocery.test.mjs` checks the grocery list.

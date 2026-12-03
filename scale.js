@@ -8,6 +8,7 @@
 const UNICODE_FRACTIONS = { "½": 0.5, "⅓": 1 / 3, "⅔": 2 / 3, "¼": 0.25, "¾": 0.75, "⅛": 0.125, "⅜": 0.375, "⅝": 0.625, "⅞": 0.875 };
 const UNITS = "tsp|teaspoons?|tbsp|tablespoons?|cups?|c|oz|ounces?|lbs?|pounds?|g|grams?|kg|ml|l|liters?|litres?|cloves?|cans?|sticks?|pinch(?:es)?|quarts?|qt|pints?|pt";
 const NUM = "(?:\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d*\\.?\\d+\\s*[½⅓⅔¼¾⅛⅜⅝⅞]|[½⅓⅔¼¾⅛⅜⅝⅞]|\\d*\\.\\d+|\\d+)";
+export const NUM_PATTERN = NUM;
 const RANGE = `${NUM}(?:\\s*(?:-|–|to)\\s*${NUM})?`;
 const LEADING = new RegExp(`^${RANGE}`);
 const WITH_UNIT = new RegExp(`([\\s(])(${RANGE})(?=\\s*(?:${UNITS})\\b)`, "gi");

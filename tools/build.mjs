@@ -3,7 +3,7 @@
 // Exits non-zero (and names the file) if a recipe is malformed, so a bad
 // recipe never reaches the site.
 
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -74,9 +74,9 @@ function parseBody(text, file) {
     else if (line.trim() && steps.length) steps[steps.length - 1] += " " + line.trim();
   }
 
-  const notes = (sections["notes"] || [])
-    .map((l) => l.replace(/^\s*[-*]\s+/, "").trim())
-    .filter(Boolean);
+  const bullets = (lines) => (lines || []).map((l) => l.replace(/^\s*[-*]\s+/, "").trim()).filter(Boolean);
+  const notes = bullets(sections["notes"]);
+  const my_notes = bullets(sections["my notes"]);
 
   if (!ingredients.length) throw new Error(`${file}: no "## Ingredients" list`);
   if (!steps.length) throw new Error(`${file}: no "## Steps" list`);
@@ -86,7 +86,28 @@ function parseBody(text, file) {
     ingredients,
     steps,
     notes,
+    my_notes,
   };
+}
+
+// "30 min", "1 hr", "1 hr 15 min", "about 2 hr (1 hr rise)" -> minutes.
+export function parseMinutes(time) {
+  const t = String(time || "").replace(/\([^)]*\)/g, "").toLowerCase();
+  const h = t.match(/(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours)\b/);
+  const m = t.match(/(\d+)\s*(?:m|min|mins|minutes?)\b/);
+  if (!h && !m) return null;
+  return Math.round((h ? Number(h[1]) * 60 : 0) + (m ? Number(m[1]) : 0));
+}
+
+// A photo is photos/<slug>.jpg (or .jpeg, .png, .webp), or the file named by
+// `photo:` in the frontmatter.
+function findPhoto(slug, named, file) {
+  if (named) {
+    if (!existsSync(join(root, "photos", named))) throw new Error(`${file}: photo "photos/${named}" not found`);
+    return `photos/${named}`;
+  }
+  for (const ext of ["jpg", "jpeg", "png", "webp"]) if (existsSync(join(root, "photos", `${slug}.${ext}`))) return `photos/${slug}.${ext}`;
+  return "";
 }
 
 const recipes = [];
@@ -106,6 +127,8 @@ for (const name of readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
     servings: typeof meta.servings === "number" ? meta.servings : null,
     unit: meta.unit ? String(meta.unit) : "servings",
     time: meta.time ? String(meta.time) : "",
+    minutes: parseMinutes(meta.time),
+    photo: findPhoto(slug, meta.photo ? String(meta.photo) : "", file),
     tags: Array.isArray(meta.tags) ? meta.tags : meta.tags ? [String(meta.tags)] : [],
     rating: typeof meta.rating === "number" ? meta.rating : null,
     made: Array.isArray(meta.made) ? meta.made : meta.made ? [String(meta.made)] : [],

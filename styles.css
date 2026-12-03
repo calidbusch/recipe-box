@@ -114,3 +114,42 @@ h2 { font-size: 1.1rem; margin: 1.6em 0 0.5em; text-transform: uppercase; letter
 
 .notes { padding-left: 1.2em; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2em; }
+
+/* Sections */
+.tabs { display: flex; gap: 6px; margin: 0 0 8px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+.tabs a { flex: 1; text-align: center; padding: 8px 6px; border-radius: 999px; text-decoration: none; color: var(--text); font-size: 0.95rem; }
+.tabs a.on { background: var(--accent); color: #fff; }
+.badge { display: inline-block; min-width: 1.4em; padding: 0 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 600; }
+.tabs a.on .badge { background: rgba(255, 255, 255, 0.25); color: #fff; }
+
+/* Photos */
+.card.has-photo { display: flex; gap: 12px; align-items: center; padding: 10px 12px; }
+.thumb { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex: none; background: var(--accent-soft); }
+.card-text { min-width: 0; }
+.hero { display: block; width: 100%; max-height: 360px; object-fit: cover; border-radius: 16px; margin: 4px 0 8px; background: var(--accent-soft); }
+
+/* Quick filters sit just above the tags */
+.tags.quick { padding-bottom: 0; }
+
+/* My notes */
+.my-notes { background: var(--accent-soft); border-radius: 14px; padding: 4px 16px 8px; margin: 1em 0; }
+.my-notes h2 { margin-top: 0.8em; color: var(--accent); }
+.my-notes ul { padding-left: 1.2em; margin: 0.4em 0; }
+
+/* Plan and groceries */
+.plan-pick select {
+  font: inherit; font-size: 0.9rem; padding: 6px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.flash { color: var(--accent); font-size: 0.95rem; margin: 0 0 0.5em; }
+.hint, .muted { color: var(--muted); font-size: 0.95rem; }
+.days { list-style: none; padding: 0; margin: 1em 0 0; }
+.day { border-bottom: 1px solid var(--border); padding: 4px 0 8px; }
+.day h2 { margin: 0.8em 0 0.3em; }
+.empty-day h2 { color: var(--done); }
+.planned, .picks { list-style: none; padding: 0; margin: 0; }
+.planned li, .picks li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; }
+.picks li .muted { flex: 1; }
+.x { border: 0; background: none; color: var(--muted); font-size: 1.4rem; line-height: 1; padding: 4px 8px; cursor: pointer; }
+.groceries small { display: block; color: var(--muted); font-size: 0.8rem; }

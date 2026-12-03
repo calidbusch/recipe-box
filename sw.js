@@ -1,9 +1,10 @@
 // Offline support. App files are served cache-first; recipes.json is
-// network-first so new recipes show up as soon as you're online.
+// network-first so new recipes show up as soon as you're online. Photos are
+// cached the first time they're seen.
 // Bump VERSION when app files change so phones pick up the new version.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = `recipe-box-${VERSION}`;
-const APP_FILES = ["./", "index.html", "app.js", "scale.js", "styles.css", "manifest.webmanifest", "icons/icon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png"];
+const APP_FILES = ["./", "index.html", "app.js", "scale.js", "grocery.js", "styles.css", "manifest.webmanifest", "icons/icon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(APP_FILES)).then(() => self.skipWaiting()));
@@ -28,6 +29,16 @@ self.addEventListener("fetch", (e) => {
           return res;
         })
         .catch(() => caches.match(e.request))
+    );
+    return;
+  }
+  // Recipe photos: kept once seen, so they show offline too.
+  if (url.pathname.includes("/photos/")) {
+    e.respondWith(
+      caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+        return res;
+      }))
     );
     return;
   }

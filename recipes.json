@@ -7,6 +7,8 @@
   "servings": 28,
   "unit": "meatballs",
   "time": "30 min",
+  "minutes": 30,
+  "photo": "",
   "tags": [
    "dinner",
    "turkey",
@@ -98,7 +100,8 @@
   "notes": [
    "Serves 7 (4 meatballs each).",
    "Keeps 3 days in the fridge, covered, or 3 months frozen in an airtight container."
-  ]
+  ],
+  "my_notes": []
  },
  {
   "slug": "baked-creamy-chicken-taquitos",
@@ -108,6 +111,8 @@
   "servings": 10,
   "unit": "taquitos",
   "time": "25 min",
+  "minutes": 25,
+  "photo": "",
   "tags": [
    "dinner",
    "chicken",
@@ -181,7 +186,8 @@
   ],
   "notes": [
    "The original lists \"servings 10\" without saying how many taquitos; with 10 tortillas it makes about 10."
-  ]
+  ],
+  "my_notes": []
  },
  {
   "slug": "chicken-spinach-roll-ups",
@@ -191,6 +197,8 @@
   "servings": 10,
   "unit": "roll-ups",
   "time": "",
+  "minutes": null,
+  "photo": "",
   "tags": [
    "dinner",
    "chicken",
@@ -255,7 +263,8 @@
    "Makes 9 to 10 roll-ups.",
    "You can brown them on a griddle or in a skillet instead of broiling.",
    "The original gives no oven temperature or times; broil is the only setting."
-  ]
+  ],
+  "my_notes": []
  },
  {
   "slug": "drunken-chicken-marsala",
@@ -265,6 +274,8 @@
   "servings": 4,
   "unit": "servings",
   "time": "1 hr",
+  "minutes": 60,
+  "photo": "",
   "tags": [
    "dinner",
    "chicken",
@@ -341,7 +352,8 @@
   "notes": [
    "Serves 4 to 5.",
    "A reader tip: add 2 to 3 tablespoons minced shallot with the mushrooms."
-  ]
+  ],
+  "my_notes": []
  },
  {
   "slug": "homemade-flour-tortillas",
@@ -351,6 +363,8 @@
   "servings": 8,
   "unit": "tortillas",
   "time": "40 min",
+  "minutes": 40,
+  "photo": "",
   "tags": [
    "bread",
    "mexican",
@@ -398,7 +412,8 @@
    "Aim for about 8 inches across and 1/8 inch thick (the author's sizing).",
    "Use cake flour even if you roll by hand; it's what makes them tender.",
    "Also good eaten like pita or lavash."
-  ]
+  ],
+  "my_notes": []
  },
  {
   "slug": "korean-carrot-salad",
@@ -408,6 +423,8 @@
   "servings": 6,
   "unit": "servings",
   "time": "20 min",
+  "minutes": 20,
+  "photo": "",
   "tags": [
    "salad",
    "side",
@@ -457,7 +474,8 @@
   "notes": [
    "Keeps about a week in the fridge.",
    "Many Central Asian versions add about 1 tsp ground coriander with the vinegar. The source recipe doesn't."
-  ]
+  ],
+  "my_notes": []
  },
  {
   "slug": "lamb-meatballs-feta-lemon",
@@ -467,6 +485,8 @@
   "servings": 36,
   "unit": "meatballs",
   "time": "",
+  "minutes": null,
+  "photo": "",
   "tags": [
    "dinner",
    "lamb",
@@ -593,7 +613,8 @@
    "Smitten Kitchen served it with orzo and a Greek salad.",
    "Pressure cooker version: chop more coarsely, make the sauce in the cooker, add the raw meatballs and cook at high pressure for 5 minutes.",
    "Smitten Kitchen adapted it from a New York Times recipe."
-  ]
+  ],
+  "my_notes": []
  },
  {
   "slug": "lemon-lime-salmon-veggie-saute",
@@ -603,6 +624,8 @@
   "servings": 6,
   "unit": "servings",
   "time": "30 min",
+  "minutes": 30,
+  "photo": "",
   "tags": [
    "dinner",
    "salmon",
@@ -678,7 +701,8 @@
   "notes": [
    "One serving is 1 fillet with 1¼ cups vegetables, 329 calories.",
    "Your handwritten notes scale it to 4 servings. Set the servings to 4 in the app and it does the math."
-  ]
+  ],
+  "my_notes": []
  },
  {
   "slug": "skillet-shepherds-pie",
@@ -688,6 +712,8 @@
   "servings": 6,
   "unit": "servings",
   "time": "",
+  "minutes": null,
+  "photo": "",
   "tags": [
    "dinner",
    "beef",
@@ -802,7 +828,8 @@
   "notes": [
    "The baking soda soak keeps the lean beef tender; don't skip the 20 minutes.",
    "The blog says it's tedious but a keeper."
-  ]
+  ],
+  "my_notes": []
  },
  {
   "slug": "spinach-fatayer",
@@ -812,6 +839,8 @@
   "servings": null,
   "unit": "servings",
   "time": "about 2 hr (1 hr rise)",
+  "minutes": 120,
+  "photo": "",
   "tags": [
    "baking",
    "spinach",
@@ -905,6 +934,7 @@
    "You can swap part of the spinach for oregano, collards or kale.",
    "Citric acid keeps the filling less soggy than lemon juice. Adjust the acid and sumac to taste.",
    "Make them small for guests or larger for a meal."
-  ]
+  ],
+  "my_notes": []
  }
 ]
