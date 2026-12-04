@@ -356,6 +356,103 @@
   "my_notes": []
  },
  {
+  "slug": "slice-n-bake-vanilla-bean-sugar-cookies",
+  "title": "Easy Slice 'n' Bake Vanilla Bean Sugar Cookies",
+  "source": "Tieghan Gerard, Half Baked Harvest",
+  "source_url": "https://www.halfbakedharvest.com/slice-n-bake-vanilla-bean-sugar-cookies/",
+  "servings": 40,
+  "unit": "cookies",
+  "time": "3-4 hr chill, 10 min bake",
+  "minutes": 250,
+  "photo": "",
+  "tags": [
+   "baking",
+   "cookies",
+   "dessert",
+   "holiday",
+   "make-ahead"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-04",
+  "intro": "Soft vanilla-almond slice-and-bake cookies topped with a whipped caramel frosting and holiday sprinkles. The dough logs keep in the fridge for up to 5 days.",
+  "ingredients": [
+   {
+    "text": "3 sticks (1 1/2 cups) salted butter, at room temperature",
+    "group": "Vanilla Almond Cookies"
+   },
+   {
+    "text": "1 cup light or dark brown sugar",
+    "group": "Vanilla Almond Cookies"
+   },
+   {
+    "text": "1 teaspoon vanilla bean powder or 1 tablespoon vanilla extract",
+    "group": "Vanilla Almond Cookies"
+   },
+   {
+    "text": "1 tablespoon hazelnut liquor, (optional)",
+    "group": "Vanilla Almond Cookies"
+   },
+   {
+    "text": "1 teaspoon almond extract",
+    "group": "Vanilla Almond Cookies"
+   },
+   {
+    "text": "2 large eggs",
+    "group": "Vanilla Almond Cookies"
+   },
+   {
+    "text": "4 1/2 cups all purpose flour",
+    "group": "Vanilla Almond Cookies"
+   },
+   {
+    "text": "1 teaspoon baking soda",
+    "group": "Vanilla Almond Cookies"
+   },
+   {
+    "text": "1/2 teaspoon kosher salt",
+    "group": "Vanilla Almond Cookies"
+   },
+   {
+    "text": "2 sticks (1 cup) salted butter, at room temperature",
+    "group": "Whipped Caramel Frosting"
+   },
+   {
+    "text": "1 tablespoon vanilla extract",
+    "group": "Whipped Caramel Frosting"
+   },
+   {
+    "text": "2 1/2 cups powdered sugar",
+    "group": "Whipped Caramel Frosting"
+   },
+   {
+    "text": "1/4 cup caramel sauce or maple syrup",
+    "group": "Whipped Caramel Frosting"
+   },
+   {
+    "text": "assorted holiday sprinkles, for decorating",
+    "group": "Whipped Caramel Frosting"
+   }
+  ],
+  "steps": [
+   "Beat the butter, brown sugar and vanilla until combined. Mix in the hazelnut liqueur (if using) and almond extract, then the eggs one at a time. Add the flour, baking soda and salt and mix until the dough comes together in a ball.",
+   "Split the dough in half and roll each half into a log about 10 inches long. Wrap in paper and chill 3 to 4 hours, or up to 5 days.",
+   "Heat the oven to 350°F and line a baking sheet with parchment.",
+   "Cut the logs into 1/4-inch slices and set them 2 inches apart. Bake 8 to 10 minutes for soft cookies, then let them cool.",
+   "For the frosting, beat the butter and vanilla until light and fluffy, 3 to 4 minutes. Add the powdered sugar and caramel (or maple) and beat about 2 minutes more.",
+   "Frost the cooled cookies. To decorate, you can set a small Christmas cookie cutter on a cookie, fill it with sanding sugar, shake off the extra, lift the cutter, and finish with sprinkles.",
+   "Keep covered at room temperature for up to 4 days."
+  ],
+  "notes": [
+   "Short on time: freeze the dough logs for 45 minutes instead of chilling, then slice 1/4 inch thick and bake as above.",
+   "To keep the logs round in the fridge, slide each into a nearly empty wrapping-paper tube so it doesn't flatten on one side.",
+   "A sheet of paper folded into a funnel makes it easier to pour sanding sugar into the cutter.",
+   "The page's headings call them both \"vanilla bean\" and \"vanilla almond\" sugar cookies; same recipe.",
+   "The original card lists no prep or bake totals; times here come from its steps."
+  ],
+  "my_notes": []
+ },
+ {
   "slug": "homemade-flour-tortillas",
   "title": "Homemade Flour Tortillas",
   "source": "Food52 (AngelinaLaRue)",
@@ -701,6 +798,120 @@
   "notes": [
    "One serving is 1 fillet with 1¼ cups vegetables, 329 calories.",
    "Your handwritten notes scale it to 4 servings. Set the servings to 4 in the app and it does the math."
+  ],
+  "my_notes": []
+ },
+ {
+  "slug": "one-skillet-creamy-sun-dried-tomato-chicken-and-orzo",
+  "title": "One Skillet Creamy Sun-Dried Tomato Chicken and Orzo",
+  "source": "Tieghan Gerard, Half Baked Harvest",
+  "source_url": "https://www.halfbakedharvest.com/one-skillet-creamy-sun-dried-tomato-chicken-and-orzo/",
+  "servings": 6,
+  "unit": "servings",
+  "time": "45 min",
+  "minutes": 45,
+  "photo": "",
+  "tags": [
+   "dinner",
+   "chicken",
+   "italian",
+   "one-pan"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-04",
+  "intro": "Seared, spiced chicken finished in the oven on top of creamy orzo with spinach, sun-dried tomatoes, Dijon and parmesan, all in one skillet.",
+  "ingredients": [
+   {
+    "text": "2 tablespoons extra virgin olive oil",
+    "group": null
+   },
+   {
+    "text": "1 pound boneless, skinless chicken breasts or small thighs",
+    "group": null
+   },
+   {
+    "text": "1 teaspoon dried oregano",
+    "group": null
+   },
+   {
+    "text": "1 teaspoon paprika",
+    "group": null
+   },
+   {
+    "text": "1/4-1/2 teaspoon crushed red pepper flakes",
+    "group": null
+   },
+   {
+    "text": "kosher salt and black pepper",
+    "group": null
+   },
+   {
+    "text": "2 tablespoons butter",
+    "group": null
+   },
+   {
+    "text": "1 medium shallot, chopped",
+    "group": null
+   },
+   {
+    "text": "2 cloves garlic, minced or grated",
+    "group": null
+   },
+   {
+    "text": "1 cup dry orzo pasta",
+    "group": null
+   },
+   {
+    "text": "1/3 cup dry white wine, such as Pinot Grigio or Sauvignon Blanc",
+    "group": null
+   },
+   {
+    "text": "1 1/2 cups water",
+    "group": null
+   },
+   {
+    "text": "1 cup heavy cream",
+    "group": null
+   },
+   {
+    "text": "2 teaspoons Dijon mustard",
+    "group": null
+   },
+   {
+    "text": "1/3 cup grated parmesan cheese",
+    "group": null
+   },
+   {
+    "text": "2 cups fresh baby spinach",
+    "group": null
+   },
+   {
+    "text": "1/2 cup oil packed sun-dried tomatoes, oil drained",
+    "group": null
+   },
+   {
+    "text": "juice of 1 lemon",
+    "group": null
+   },
+   {
+    "text": "fresh rosemary, for serving (optional)",
+    "group": null
+   }
+  ],
+  "steps": [
+   "Heat the oven to 400°F.",
+   "Warm 1 tablespoon of the olive oil in a large oven-safe skillet over medium-high heat. Rub the chicken with the other tablespoon of oil, the oregano, paprika, red pepper flakes, and salt and pepper.",
+   "When the oil shimmers, add the chicken and sear until golden on both sides, 3 to 5 minutes a side. Move it to a plate.",
+   "In the same skillet, cook the butter and shallot until fragrant, about 3 minutes. Stir in the garlic and orzo and toast until lightly golden, 2 to 3 minutes.",
+   "Pour in the wine to deglaze, then add 1 1/2 cups water and bring to a boil. Cook 3 to 5 minutes.",
+   "Stir in the cream, Dijon, parmesan, spinach and sun-dried tomatoes until the spinach wilts.",
+   "Nestle the chicken and any juices back into the skillet. Bake uncovered 10 to 15 minutes, until the chicken is cooked through.",
+   "Serve with a squeeze of lemon and rosemary on top, if you like."
+  ],
+  "notes": [
+   "The 1 1/2 cups water is only in the original steps, not its ingredient list; I added it to the list so it shows up on the grocery list and scales.",
+   "In the comments, the author suggests broth in place of the wine, and whole milk, half-and-half or coconut cream in place of the heavy cream."
   ],
   "my_notes": []
  },
