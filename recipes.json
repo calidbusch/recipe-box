@@ -705,6 +705,125 @@
   "my_notes": []
  },
  {
+  "slug": "pan-banging-ginger-molasses-cookies",
+  "title": "Pan-Banging Ginger Molasses Cookies",
+  "source": "Sarah Kieffer, The Vanilla Bean Blog",
+  "source_url": "https://www.thevanillabeanblog.com/pan-banging-ginger-molasses-cookies/",
+  "servings": 10,
+  "unit": "cookies",
+  "time": "36 min per pan",
+  "minutes": 36,
+  "photo": "",
+  "tags": [
+   "baking",
+   "cookies",
+   "dessert",
+   "holiday"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-04",
+  "intro": "Big, flat ginger cookies with rippled, crisp edges and soft, gooey centers, made by lifting and dropping the pan during baking. No chilling needed.",
+  "ingredients": [
+   {
+    "text": "1 3/4 cup (249g) all-purpose flour",
+    "group": "Cookies"
+   },
+   {
+    "text": "1/2 teaspoon baking soda",
+    "group": "Cookies"
+   },
+   {
+    "text": "1/2 teaspoon + 1/8 teaspoon salt",
+    "group": "Cookies"
+   },
+   {
+    "text": "2 teaspoons ground ginger",
+    "group": "Cookies"
+   },
+   {
+    "text": "3/4 teaspoon ground cinnamon",
+    "group": "Cookies"
+   },
+   {
+    "text": "Pinch cloves",
+    "group": "Cookies"
+   },
+   {
+    "text": "12 tablespoons (170 grams) unsalted butter, room temperature",
+    "group": "Cookies"
+   },
+   {
+    "text": "1 1/2 cup (297g) granulated sugar, plus more for rolling",
+    "group": "Cookies"
+   },
+   {
+    "text": "2 tablespoons mild molasses",
+    "group": "Cookies"
+   },
+   {
+    "text": "1 egg",
+    "group": "Cookies"
+   },
+   {
+    "text": "1 teaspoon pure vanilla extract",
+    "group": "Cookies"
+   },
+   {
+    "text": "Holly sprinkles, for optional holiday variation",
+    "group": "Cookies"
+   },
+   {
+    "text": "1 tablespoon unsalted butter",
+    "group": "Rum-butter glaze (optional)"
+   },
+   {
+    "text": "Pinch of salt",
+    "group": "Rum-butter glaze (optional)"
+   },
+   {
+    "text": "1 to 2 tablespoons black strap rum or dark rum (see note)",
+    "group": "Rum-butter glaze (optional)"
+   },
+   {
+    "text": "1/8 teaspoon ground cinnamon (optional)",
+    "group": "Rum-butter glaze (optional)"
+   },
+   {
+    "text": "1 ½ cup [180 g] confectioners’ sugar",
+    "group": "Rum-butter glaze (optional)"
+   },
+   {
+    "text": "Water, as needed",
+    "group": "Rum-butter glaze (optional)"
+   }
+  ],
+  "steps": [
+   "Put a rack in the middle of the oven, heat it to 350°F and line 3 baking sheets with parchment.",
+   "Whisk the flour, baking soda, salt, ginger, cinnamon and cloves together in a small bowl.",
+   "In a stand mixer with the paddle, beat the butter on medium until creamy. Add the sugar and beat 2 to 3 minutes, until light and fluffy.",
+   "On low, mix in the molasses, egg and vanilla, then the flour mixture just until combined.",
+   "Take the bowl off the mixer and finish by hand with a spatula, scraping the sides, until no molasses streaks remain and the dough is one even color.",
+   "Shape 2-ounce balls, roll each in sugar and set 4 on a pan, well spaced. Bake one pan at a time.",
+   "Bake about 8 minutes, until the centers puff a little. Lift one side of the pan about 4 inches and let it drop onto the rack.",
+   "Each time the cookies puff back up (about every 2 minutes), drop the pan again, 3 or 4 more times, to build ridges around the edges.",
+   "They're done at 13 to 16 minutes total, when they've spread, the edges are golden and the centers look pale and underdone.",
+   "Set the pan on a wire rack and let the cookies cool completely before moving them.",
+   "For the glaze: melt the butter in a medium bowl, whisk in the salt, rum and cinnamon, then stir in the powdered sugar. Add water a little at a time until it's the thickness you want, and whisk out any lumps. Drizzle over the cooled cookies and add sprinkles if using."
+  ],
+  "notes": [
+   "The recipe card says 10 large cookies, but its steps (and the author) use 2-ounce balls, which by my rough math gives about 14. Bigger balls get more ridges and gooier centers.",
+   "Times on the card are per pan: 10 min prep, 16 min baking, 10 min extra. With 4 cookies a pan, plan on 3 pans.",
+   "Rolling in sugar is optional; the author likes it.",
+   "Adjust the spices to taste; the author uses only a little clove.",
+   "Don't add more molasses; it makes them chewier and tougher.",
+   "The author weighs flour at 142 g a cup and uses Gold Medal all-purpose. Low-protein flours like White Lily behave differently.",
+   "Glaze: add more powdered sugar to thicken, or water or rum to thin. The author uses 2 tablespoons rum, or 1 rum plus 1 water. Glaze is adapted from Ottolenghi and Goh's \"Sweet\".",
+   "Store in the fridge, but eat at room temperature."
+  ],
+  "my_notes": []
+ },
+ {
   "slug": "skillet-shepherds-pie",
   "title": "Skillet Shepherd's Pie",
   "source": "Laura's Sweet Spot (Cook's Illustrated recipe)",
