@@ -453,6 +453,108 @@
   "my_notes": []
  },
  {
+  "slug": "frosted-gingersnaps",
+  "title": "Frosted Gingersnaps",
+  "source": "Tieghan Gerard, Half Baked Harvest",
+  "source_url": "https://www.halfbakedharvest.com/frosted-gingersnaps/",
+  "servings": 18,
+  "unit": "cookies",
+  "time": "35 min, plus 1 hr to set",
+  "minutes": 95,
+  "photo": "",
+  "tags": [
+   "baking",
+   "cookies",
+   "dessert",
+   "holiday",
+   "freezer-friendly"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-04",
+  "intro": "Chewy molasses gingersnaps rolled in cinnamon sugar, then dipped in a maple-vanilla glaze and finished with a pinch of vanilla salt.",
+  "ingredients": [
+   {
+    "text": "1 1/2 sticks salted butter, at room temperature",
+    "group": "Cookies"
+   },
+   {
+    "text": "3/4 cup brown sugar",
+    "group": "Cookies"
+   },
+   {
+    "text": "1/2 cup molasses",
+    "group": "Cookies"
+   },
+   {
+    "text": "1 teaspoon vanilla extract",
+    "group": "Cookies"
+   },
+   {
+    "text": "2 cups, plus 2 tablespoons all-purpose flour",
+    "group": "Cookies"
+   },
+   {
+    "text": "1 tablespoon ground ginger",
+    "group": "Cookies"
+   },
+   {
+    "text": "1 teaspoon ground cinnamon",
+    "group": "Cookies"
+   },
+   {
+    "text": "2 teaspoons baking soda",
+    "group": "Cookies"
+   },
+   {
+    "text": "1/2 teaspoon salt",
+    "group": "Cookies"
+   },
+   {
+    "text": "1/4 cup granulated sugar",
+    "group": "Cookies"
+   },
+   {
+    "text": "2 teaspoons cinnamon",
+    "group": "Cookies"
+   },
+   {
+    "text": "1 1/2 cups powdered sugar",
+    "group": "Vanilla Frosting"
+   },
+   {
+    "text": "1 tablespoon maple syrup",
+    "group": "Vanilla Frosting"
+   },
+   {
+    "text": "1 tablespoon vanilla extract",
+    "group": "Vanilla Frosting"
+   },
+   {
+    "text": "2 tablespoons milk",
+    "group": "Vanilla Frosting"
+   },
+   {
+    "text": "vanilla salt",
+    "group": "Vanilla Frosting"
+   }
+  ],
+  "steps": [
+   "Heat the oven to 350°F and line 2 baking sheets with parchment.",
+   "Beat the butter, brown sugar, molasses and vanilla until light and fluffy, 3 to 5 minutes. Add the flour, ginger, the 1 teaspoon ground cinnamon, baking soda and salt and beat until combined.",
+   "In a shallow bowl, stir the granulated sugar with the 2 teaspoons cinnamon.",
+   "Roll the dough into tablespoon-size balls, roll each in the cinnamon sugar, and set them 2 inches apart on the sheets.",
+   "Bake 8 to 10 minutes, until just set. Let them cool on the pan.",
+   "For the frosting, stir the powdered sugar, maple syrup, vanilla and milk together, adding milk as needed to thin it. Dip the tops of the cookies in the frosting and sprinkle with vanilla salt.",
+   "Let the frosting set for 1 hour. Store airtight for up to 5 days."
+  ],
+  "notes": [
+   "The recipe card doesn't name the first ingredient group; \"Cookies\" is my label.",
+   "Make ahead (author's reply in the comments): freeze the dough balls before rolling them in sugar, first on a sheet, then in a freezer bag, for up to 3 months. Thaw 15 to 20 minutes at room temperature, roll in the cinnamon sugar and bake as above, adding a couple of minutes if needed. Cool completely before frosting."
+  ],
+  "my_notes": []
+ },
+ {
   "slug": "homemade-flour-tortillas",
   "title": "Homemade Flour Tortillas",
   "source": "Food52 (AngelinaLaRue)",
