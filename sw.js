@@ -2,10 +2,10 @@
 // network-first so new recipes show up as soon as you're online. Photos are
 // cached the first time they're seen.
 // Bump VERSION when app files change so phones pick up the new version.
-const VERSION = "v5";
+const VERSION = "v6";
 const CACHE = `recipe-box-${VERSION}`;
 const APP_FILES = ["./", "index.html", "app.js", "scale.js", "grocery.js", "categories.js", "styles.css", "manifest.webmanifest", "icons/icon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png",
-  "art/healthy.svg", "art/weekend.svg", "art/lunch.svg", "art/cookies.svg", "art/quick.svg", "art/make-ahead.svg", "art/breads.svg"];
+  "art/healthy.svg", "art/weekend.svg", "art/lunch.svg", "art/cookies.svg", "art/quick.svg", "art/make-ahead.svg", "art/breads.svg", "art/everything.svg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(APP_FILES)).then(() => self.skipWaiting()));

@@ -183,8 +183,13 @@ function renderHome() {
           <span class="tile-count">${list.length}</span>
         </a></li>`;
     }).join("");
-    body = `<ul class="tiles">${tiles}</ul>
-      <a class="see-all" href="#/all">See everything <span class="muted">${state.recipes.length} recipes</span></a>`;
+    body = `<ul class="tiles">${tiles}
+        <li><a class="tile see-all" href="#/all">
+          <img src="art/everything.svg" alt="" loading="lazy">
+          <span class="tile-label">See everything</span>
+          <span class="tile-count">${state.recipes.length}</span>
+        </a></li>
+      </ul>`;
   }
   app.innerHTML = `
     ${nav("list")}

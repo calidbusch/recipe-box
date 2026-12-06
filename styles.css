@@ -177,13 +177,5 @@ h2 { font-size: 1.1rem; margin: 1.6em 0 0.5em; text-transform: uppercase; letter
   background: rgba(255, 255, 255, 0.85); color: #231f1c;
   font-size: 0.8rem; font-weight: 600; text-align: center;
 }
-.see-all {
-  display: flex; justify-content: space-between; align-items: center;
-  margin: 16px 0 0; padding: 14px 16px;
-  border: 1px solid var(--border); border-radius: 14px;
-  background: var(--surface); color: var(--accent);
-  font-weight: 600; text-decoration: none;
-}
-.see-all::after { content: "›"; font-size: 1.4rem; line-height: 1; color: var(--muted); }
-.see-all .muted { margin-left: auto; margin-right: 10px; font-weight: 400; }
+.tile.see-all .tile-label { color: var(--accent); }
 .search + .hint { margin: 12px 0 8px; }
