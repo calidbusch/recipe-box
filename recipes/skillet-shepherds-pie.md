@@ -3,7 +3,7 @@ title: Skillet Shepherd's Pie
 source: Laura's Sweet Spot (Cook's Illustrated recipe)
 source_url: https://laurassweetspot.com/2013/05/16/shepherds-pie-2/
 servings: 6
-tags: [dinner, beef, potatoes, one-pan]
+tags: [dinner, beef, potatoes, one-pan, weekend]
 added: 2026-12-03
 ---
 

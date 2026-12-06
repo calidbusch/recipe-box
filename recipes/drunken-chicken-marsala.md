@@ -4,7 +4,7 @@ source: Pinch of Yum (Lindsay Ostrom)
 source_url: https://pinchofyum.com/drunken-chicken-marsala-with-tomatoes
 servings: 4
 time: 1 hr
-tags: [dinner, chicken, italian, company]
+tags: [dinner, chicken, italian, company, weekend]
 added: 2026-12-03
 ---
 

@@ -14,7 +14,9 @@
    "turkey",
    "meatballs",
    "thai",
-   "freezer-friendly"
+   "freezer-friendly",
+   "healthy",
+   "lunch"
   ],
   "rating": null,
   "made": [],
@@ -280,7 +282,8 @@
    "dinner",
    "chicken",
    "italian",
-   "company"
+   "company",
+   "weekend"
   ],
   "rating": null,
   "made": [],
@@ -628,7 +631,9 @@
    "salad",
    "side",
    "make-ahead",
-   "central-asian"
+   "central-asian",
+   "healthy",
+   "lunch"
   ],
   "rating": null,
   "made": [],
@@ -690,7 +695,8 @@
    "dinner",
    "lamb",
    "meatballs",
-   "mediterranean"
+   "mediterranean",
+   "healthy"
   ],
   "rating": null,
   "made": [],
@@ -830,7 +836,8 @@
    "salmon",
    "fish",
    "vegetables",
-   "healthy"
+   "healthy",
+   "lunch"
   ],
   "rating": null,
   "made": [],
@@ -917,7 +924,8 @@
    "dinner",
    "chicken",
    "italian",
-   "one-pan"
+   "one-pan",
+   "weekend"
   ],
   "rating": null,
   "made": [],
@@ -1150,7 +1158,8 @@
    "dinner",
    "beef",
    "potatoes",
-   "one-pan"
+   "one-pan",
+   "weekend"
   ],
   "rating": null,
   "made": [],

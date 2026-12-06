@@ -153,3 +153,37 @@ h2 { font-size: 1.1rem; margin: 1.6em 0 0.5em; text-transform: uppercase; letter
 .picks li .muted { flex: 1; }
 .x { border: 0; background: none; color: var(--muted); font-size: 1.4rem; line-height: 1; padding: 4px 8px; cursor: pointer; }
 .groceries small { display: block; color: var(--muted); font-size: 0.8rem; }
+
+/* Home: search and category tiles */
+.home-top h1 { font-size: 1.6rem; margin: 0.5em 0 0.4em; }
+.tiles { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 560px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile {
+  position: relative;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.tile:active { transform: scale(0.98); }
+.tile img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--accent-soft); }
+.tile-label { display: block; padding: 8px 12px 10px; font-weight: 600; font-size: 0.95rem; line-height: 1.25; }
+.tile-count {
+  position: absolute; top: 8px; right: 8px;
+  min-width: 1.6em; padding: 1px 7px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85); color: #231f1c;
+  font-size: 0.8rem; font-weight: 600; text-align: center;
+}
+.see-all {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 16px 0 0; padding: 14px 16px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface); color: var(--accent);
+  font-weight: 600; text-decoration: none;
+}
+.see-all::after { content: "›"; font-size: 1.4rem; line-height: 1; color: var(--muted); }
+.see-all .muted { margin-left: auto; margin-right: 10px; font-weight: 400; }
+.search + .hint { margin: 12px 0 8px; }

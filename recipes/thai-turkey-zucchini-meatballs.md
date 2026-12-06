@@ -5,7 +5,7 @@ source_url: https://www.dvo.com/newsletter/weekly/2014/06-13-123/meal3.html
 servings: 28
 unit: meatballs
 time: 30 min
-tags: [dinner, turkey, meatballs, thai, freezer-friendly]
+tags: [dinner, turkey, meatballs, thai, freezer-friendly, healthy, lunch]
 added: 2026-12-03
 ---
 

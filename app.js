@@ -4,6 +4,7 @@
 
 import { scaleIngredient, formatNumber } from "./scale.js";
 import { buildList } from "./grocery.js";
+import { CATEGORIES, categoryByKey } from "./categories.js";
 
 const state = { recipes: [], query: "", tag: "", quick: "" };
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -125,31 +126,10 @@ function meta(r, withSource) {
   return [r.time, withSource ? r.source : "", r.made.length ? `made ${r.made.length}×` : "", r.rating ? "★".repeat(r.rating) : ""].filter(Boolean).map(esc).join(" · ");
 }
 
-// ---------- Recipe list ----------
+// ---------- Shared pieces ----------
 
-function renderList() {
-  document.title = "Recipe Box";
-  const quick = Object.entries(QUICK).filter(([, q]) => state.recipes.some(q.test));
-  const list = state.recipes.filter(
-    (r) => matches(r, state.query) && (!state.tag || r.tags.includes(state.tag)) && (!state.quick || QUICK[state.quick].test(r))
-  );
-  app.innerHTML = `
-    ${nav("list")}
-    <header class="top">
-      <h1>Recipe Box</h1>
-      <p class="count">${state.recipes.length} recipe${state.recipes.length === 1 ? "" : "s"}</p>
-    </header>
-    <div class="search">
-      <input id="q" type="search" placeholder="Search recipes or ingredients" value="${esc(state.query)}" autocomplete="off" aria-label="Search recipes">
-    </div>
-    ${quick.length ? `<nav class="tags quick" aria-label="Quick filters">
-      ${quick.map(([k, q]) => `<button class="chip ${state.quick === k ? "on" : ""}" data-quick="${k}">${esc(q.label)}</button>`).join("")}
-    </nav>` : ""}
-    <nav class="tags" aria-label="Filter by tag">
-      <button class="chip ${state.tag ? "" : "on"}" data-tag="">All</button>
-      ${allTags().map((t) => `<button class="chip ${state.tag === t ? "on" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}
-    </nav>
-    <ul class="cards">
+function cardList(list) {
+  return `<ul class="cards">
       ${list.map((r) => `
         <li><a class="card ${r.photo ? "has-photo" : ""}" href="#/r/${encodeURIComponent(r.slug)}">
           ${r.photo ? `<img class="thumb" src="${esc(r.photo)}" alt="" loading="lazy">` : ""}
@@ -158,18 +138,103 @@ function renderList() {
             <span class="card-meta">${meta(r, true)}</span>
           </span>
         </a></li>`).join("")}
-    </ul>
-    ${list.length ? "" : `<p class="empty">No recipes match${state.query ? ` “${esc(state.query)}”` : ""}.</p>`}
-  `;
+    </ul>`;
+}
+
+// Re-render on each keystroke but keep the cursor in the search box.
+function wireSearch(rerender) {
   const q = $("#q");
   q.addEventListener("input", () => {
     state.query = q.value;
     const pos = q.selectionStart;
-    renderList();
+    rerender();
     const again = $("#q");
     again.focus();
     again.setSelectionRange(pos, pos);
   });
+}
+
+function searchBox(placeholder) {
+  return `<div class="search">
+      <input id="q" type="search" placeholder="${esc(placeholder)}" value="${esc(state.query)}" autocomplete="off" aria-label="Search recipes">
+    </div>`;
+}
+
+// ---------- Home: search and category tiles ----------
+
+function renderHome() {
+  document.title = "Recipe Box";
+  const q = state.query.trim();
+  let body;
+  if (q) {
+    const list = state.recipes.filter((r) => matches(r, q));
+    body = list.length
+      ? `<p class="hint">${list.length} match${list.length === 1 ? "" : "es"}</p>${cardList(list)}`
+      : `<p class="empty">No recipes match “${esc(q)}”.</p>`;
+  } else {
+    const tiles = CATEGORIES.map((c) => {
+      const list = state.recipes.filter(c.test);
+      if (!list.length) return "";
+      // Your own photo of a dish in this category wins over the drawing.
+      const photo = list.find((r) => r.photo)?.photo;
+      return `<li><a class="tile" href="#/c/${c.key}">
+          <img src="${esc(photo || c.art)}" alt="" loading="lazy" class="${photo ? "photo" : ""}">
+          <span class="tile-label">${esc(c.label)}</span>
+          <span class="tile-count">${list.length}</span>
+        </a></li>`;
+    }).join("");
+    body = `<ul class="tiles">${tiles}</ul>
+      <a class="see-all" href="#/all">See everything <span class="muted">${state.recipes.length} recipes</span></a>`;
+  }
+  app.innerHTML = `
+    ${nav("list")}
+    <header class="home-top"><h1>What are we cooking?</h1></header>
+    ${searchBox("Search recipes or ingredients")}
+    ${body}`;
+  wireSearch(renderHome);
+}
+
+// ---------- One category ----------
+
+function renderCategory(key) {
+  const c = categoryByKey(key);
+  if (!c) { renderHome(); return; }
+  document.title = `${c.label} · Recipe Box`;
+  const list = state.recipes.filter(c.test);
+  app.innerHTML = `
+    ${nav("list")}
+    <a class="back" href="#/">‹ Home</a>
+    <header class="top"><h1>${esc(c.label)}</h1><p class="count">${list.length}</p></header>
+    ${list.length ? cardList(list) : `<p class="empty">Nothing here yet.</p>`}`;
+}
+
+// ---------- Everything ----------
+
+function renderList() {
+  document.title = "All recipes · Recipe Box";
+  const quick = Object.entries(QUICK).filter(([, q]) => state.recipes.some(q.test));
+  const list = state.recipes.filter(
+    (r) => matches(r, state.query) && (!state.tag || r.tags.includes(state.tag)) && (!state.quick || QUICK[state.quick].test(r))
+  );
+  app.innerHTML = `
+    ${nav("list")}
+    <a class="back" href="#/">‹ Home</a>
+    <header class="top">
+      <h1>Everything</h1>
+      <p class="count">${state.recipes.length} recipe${state.recipes.length === 1 ? "" : "s"}</p>
+    </header>
+    ${searchBox("Search recipes or ingredients")}
+    ${quick.length ? `<nav class="tags quick" aria-label="Quick filters">
+      ${quick.map(([k, q]) => `<button class="chip ${state.quick === k ? "on" : ""}" data-quick="${k}">${esc(q.label)}</button>`).join("")}
+    </nav>` : ""}
+    <nav class="tags" aria-label="Filter by tag">
+      <button class="chip ${state.tag ? "" : "on"}" data-tag="">All</button>
+      ${allTags().map((t) => `<button class="chip ${state.tag === t ? "on" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}
+    </nav>
+    ${cardList(list)}
+    ${list.length ? "" : `<p class="empty">No recipes match${state.query ? ` “${esc(state.query)}”` : ""}.</p>`}
+  `;
+  wireSearch(renderList);
   app.querySelectorAll("[data-tag]").forEach((b) =>
     b.addEventListener("click", () => { state.tag = b.dataset.tag; renderList(); })
   );
@@ -192,7 +257,7 @@ async function setWakeLock(on) {
 function renderRecipe(slug) {
   const r = bySlug(slug);
   if (!r) {
-    app.innerHTML = `${nav("")}<p class="empty">That recipe isn't here. <a href="#/">Back to all recipes</a></p>`;
+    app.innerHTML = `${nav("")}<p class="empty">That recipe isn't here. <a href="#/">Back to recipes</a></p>`;
     return;
   }
   document.title = r.title;
@@ -246,7 +311,7 @@ function renderRecipe(slug) {
         <ol class="steps">${r.steps.map((s, i) => `<li class="${i === currentStep ? "current" : ""}" data-step="${i}">${esc(s)}</li>`).join("")}</ol>
         ${r.notes.length ? `<h2>Notes</h2><ul class="notes">${r.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
         ${r.made.length ? `<h2>Made it</h2><p class="made">${r.made.map(esc).join(", ")}</p>` : ""}
-        ${r.tags.length ? `<p class="tag-row">${r.tags.map((t) => `<a class="chip" href="#/" data-tag="${esc(t)}">${esc(t)}</a>`).join("")}</p>` : ""}
+        ${r.tags.length ? `<p class="tag-row">${r.tags.map((t) => `<a class="chip" href="#/all" data-tag="${esc(t)}">${esc(t)}</a>`).join("")}</p>` : ""}
       </article>`;
 
     app.querySelectorAll("[data-s]").forEach((b) =>
@@ -400,10 +465,13 @@ function renderGroceries() {
 
 function route() {
   const m = location.hash.match(/^#\/r\/(.+)$/);
+  const c = location.hash.match(/^#\/c\/(.+)$/);
   if (m) renderRecipe(decodeURIComponent(m[1]));
+  else if (c) renderCategory(decodeURIComponent(c[1]));
+  else if (location.hash === "#/all") renderList();
   else if (location.hash === "#/plan") renderPlan();
   else if (location.hash === "#/groceries") renderGroceries();
-  else renderList();
+  else renderHome();
   if (!m) window.scrollTo(0, 0);
 }
 

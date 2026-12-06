@@ -4,7 +4,7 @@ source: Beyond Kimchee
 source_url: https://www.beyondkimchee.com/korean-carrot-salad-morkovcha/
 servings: 6
 time: 20 min
-tags: [salad, side, make-ahead, central-asian]
+tags: [salad, side, make-ahead, central-asian, healthy, lunch]
 added: 2026-11-18
 ---
 

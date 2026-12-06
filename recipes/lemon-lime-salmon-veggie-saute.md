@@ -3,7 +3,7 @@ title: Lemon-Lime Salmon with Veggie Saute
 source: Magazine clipping (reader recipe by Brian Hill, West Hollywood, CA)
 servings: 6
 time: 30 min
-tags: [dinner, salmon, fish, vegetables, healthy]
+tags: [dinner, salmon, fish, vegetables, healthy, lunch]
 added: 2026-12-03
 ---
 

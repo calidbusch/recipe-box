@@ -4,7 +4,7 @@ source: Tieghan Gerard, Half Baked Harvest
 source_url: https://www.halfbakedharvest.com/one-skillet-creamy-sun-dried-tomato-chicken-and-orzo/
 servings: 6
 time: 45 min
-tags: [dinner, chicken, italian, one-pan]
+tags: [dinner, chicken, italian, one-pan, weekend]
 added: 2026-12-04
 ---
 

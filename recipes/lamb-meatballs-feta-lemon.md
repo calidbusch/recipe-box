@@ -4,7 +4,7 @@ source: Smitten Kitchen
 source_url: https://smittenkitchen.com/2014/04/lamb-meatballs-with-feta-and-lemon/
 servings: 36
 unit: meatballs
-tags: [dinner, lamb, meatballs, mediterranean]
+tags: [dinner, lamb, meatballs, mediterranean, healthy]
 added: 2026-12-03
 ---
 
