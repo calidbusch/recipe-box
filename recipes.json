@@ -1273,6 +1273,72 @@
   "my_notes": []
  },
  {
+  "slug": "slow-roasted-citrus-salmon-herb-salad",
+  "title": "Slow-Roasted Citrus Salmon With Herb Salad",
+  "source": "Alison Roman, NYT Cooking",
+  "source_url": "https://cooking.nytimes.com/recipes/1018972-slow-roasted-citrus-salmon-with-herb-salad",
+  "servings": 4,
+  "unit": "servings",
+  "time": "35 min",
+  "minutes": 35,
+  "photo": "",
+  "tags": [
+   "dinner",
+   "salmon",
+   "fish",
+   "healthy",
+   "one-pan"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-12",
+  "intro": "A whole salmon fillet baked low and slow in olive oil with sliced lemon and orange, served with a lemony fresh herb salad. Saved from Cali's screenshots of the NYT Cooking page.",
+  "ingredients": [
+   {
+    "text": "1 (1½-pound) piece skinless salmon fillet (or halibut or cod)",
+    "group": null
+   },
+   {
+    "text": "Kosher salt and black pepper",
+    "group": null
+   },
+   {
+    "text": "2 lemons, Meyer or regular, thinly sliced, plus 1 tablespoon fresh lemon juice",
+    "group": null
+   },
+   {
+    "text": "1 blood orange, mandarin orange or regular orange, thinly sliced",
+    "group": null
+   },
+   {
+    "text": "6 sprigs thyme, rosemary, oregano or marjoram (optional)",
+    "group": null
+   },
+   {
+    "text": "1 ½ cups olive oil",
+    "group": null
+   },
+   {
+    "text": "2 cups herbs, such as parsley, cilantro, dill and tarragon, roughly picked from the stem",
+    "group": null
+   },
+   {
+    "text": "Flaky sea salt, for serving",
+    "group": null
+   }
+  ],
+  "steps": [
+   "Heat the oven to 300°F. Season the salmon on both sides with kosher salt and pepper, then lay it in a large baking dish with the lemon and orange slices and the herb sprigs, if you're using them.",
+   "Pour the olive oil over everything. Bake 25 to 35 minutes, until the salmon is just turning opaque at the edges and is nearly cooked through.",
+   "Toss the fresh herbs with the 1 tablespoon lemon juice and a pinch of flaky salt, and serve the herb salad with the salmon."
+  ],
+  "notes": [
+   "The recipe makes 4 to 6 servings; the app starts at 4.",
+   "Halibut or cod work in place of the salmon."
+  ],
+  "my_notes": []
+ },
+ {
   "slug": "spinach-fatayer",
   "title": "Spinach Pastry Triangles (Fatayer Sabanekh)",
   "source": "Chef in Disguise (Sawsan Abu Farha)",
