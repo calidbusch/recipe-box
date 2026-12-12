@@ -30,6 +30,11 @@ Cali's recipe app. The repo is **public** and the site is served by GitHub Pages
 - Tiles are tests on tags, so a recipe can sit in several: `healthy` + `dinner` = Healthy dinners, `weekend` = Weekend dinners, `lunch` = Lunch ideas, `dessert`/`cookies` = Cookies & sweets, time ≤ 30 min = 30 minutes or less, `make-ahead`/`freezer-friendly` = Make ahead & freeze, `bread` or non-dessert `baking` = Breads & bakes.
 - Tile pictures are drawings in `art/`. A tile uses one of Cali's own recipe photos instead once a recipe in it has one.
 
+## Cook mode
+
+- Every recipe with steps has a "Start cook mode" button: `#/r/<slug>/cook` shows one step at a time in big text, with Back/Next buttons, swipe and arrow keys, an Ingredients toggle (scaled to the servings on the recipe page, ticks shared), and the screen kept on.
+- Times in a step ("10 minutes", "25 to 35 minutes", "1 hour") become buttons that start a timer (`cook.js`, lower number of a range). Write step times as digits plus minutes/hours so this keeps working. Run `node tests/cook.test.mjs` after changing `cook.js`.
+
 ## Photos
 
 - Only Cali's own photos of dishes. Never copy photos from recipe sites, cookbooks or magazines: the repo is public.

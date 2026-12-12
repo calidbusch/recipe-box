@@ -984,6 +984,105 @@
   "my_notes": []
  },
  {
+  "slug": "mexican-coleslaw-with-chicken",
+  "title": "Mexican Coleslaw with Chicken",
+  "source": "Kevin Is Cooking",
+  "source_url": "https://keviniscooking.com/mexican-coleslaw-with-chicken/",
+  "servings": 6,
+  "unit": "servings",
+  "time": "15 min (plus 15 min chilling)",
+  "minutes": 15,
+  "photo": "",
+  "tags": [
+   "lunch",
+   "chicken",
+   "salad",
+   "mexican",
+   "no-cook"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-12",
+  "intro": "A crunchy cabbage slaw with shredded rotisserie chicken, fire-roasted corn, pickled red onion and jalapeño in a creamy lime and cumin dressing. No cooking.",
+  "ingredients": [
+   {
+    "text": "1 lb rotisserie chicken shredded",
+    "group": "Salad"
+   },
+   {
+    "text": "1 medium green cabbage shredded",
+    "group": "Salad"
+   },
+   {
+    "text": "2 cans fire-roasted corn drained (or plain corn)",
+    "group": "Salad"
+   },
+   {
+    "text": "4 green onions sliced",
+    "group": "Salad"
+   },
+   {
+    "text": "1/2 cup quick pickled red onion or Escabeche",
+    "group": "Salad"
+   },
+   {
+    "text": "1 jalapeno diced",
+    "group": "Salad"
+   },
+   {
+    "text": "1/2 cup cilantro chopped",
+    "group": "Salad"
+   },
+   {
+    "text": "1/4 cup pumpkin seeds",
+    "group": "Salad"
+   },
+   {
+    "text": "1 cup mayonnaise",
+    "group": "Salad dressing"
+   },
+   {
+    "text": "1 tbsp dijon mustard",
+    "group": "Salad dressing"
+   },
+   {
+    "text": "2 limes juiced",
+    "group": "Salad dressing"
+   },
+   {
+    "text": "1 tbsp sesame oil",
+    "group": "Salad dressing"
+   },
+   {
+    "text": "1/2 tsp kosher salt",
+    "group": "Salad dressing"
+   },
+   {
+    "text": "1/2 tsp ground black pepper",
+    "group": "Salad dressing"
+   },
+   {
+    "text": "1/2 tsp sugar",
+    "group": "Salad dressing"
+   },
+   {
+    "text": "1/4 tsp ground cumin",
+    "group": "Salad dressing"
+   }
+  ],
+  "steps": [
+   "Put the chicken, cabbage, corn, green onions, pickled red onion, jalapeño and cilantro in a large bowl.",
+   "Whisk the dressing ingredients together in a separate container, or blend them smooth with an immersion blender.",
+   "Pour the dressing over the salad and toss until everything is coated. Cover and chill for 15 minutes.",
+   "Scatter the pumpkin seeds over the top when serving, if you like."
+  ],
+  "notes": [
+   "The recipe says red cabbage works in place of green, so one red cabbage can cover this and the shrimp tostadas.",
+   "The author makes a batch to eat through the week; the recipe doesn't say how many days it keeps."
+  ],
+  "my_notes": []
+ },
+ {
   "slug": "one-skillet-creamy-sun-dried-tomato-chicken-and-orzo",
   "title": "One Skillet Creamy Sun-Dried Tomato Chicken and Orzo",
   "source": "Tieghan Gerard, Half Baked Harvest",

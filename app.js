@@ -5,6 +5,7 @@
 import { scaleIngredient, formatNumber } from "./scale.js";
 import { buildList } from "./grocery.js";
 import { CATEGORIES, categoryByKey } from "./categories.js";
+import { findTimes, formatClock } from "./cook.js";
 
 const state = { recipes: [], query: "", tag: "", quick: "" };
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -251,12 +252,104 @@ function renderList() {
 // ---------- One recipe ----------
 
 let wakeLock = null;
+let wakeByCook = false; // cook mode turned the screen lock on, so it turns it off again
 async function setWakeLock(on) {
   try {
-    if (on && "wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
-    else if (wakeLock) { await wakeLock.release(); wakeLock = null; }
+    if (on && "wakeLock" in navigator) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    } else if (wakeLock) { const w = wakeLock; wakeLock = null; await w.release(); }
   } catch { wakeLock = null; }
   return !!wakeLock;
+}
+
+// Servings, ticked ingredients and the cook-mode step, kept per recipe while the app is open,
+// so the recipe page and cook mode share them.
+const views = new Map();
+function viewFor(r) {
+  if (!views.has(r.slug)) views.set(r.slug, { servings: r.servings || 1, done: new Set(), cookStep: 0, cookIngr: false });
+  return views.get(r.slug);
+}
+
+function ingredientsHtml(r, factor, done) {
+  let lastGroup = null;
+  return r.ingredients.map((ing, i) => {
+    const head = ing.group && ing.group !== lastGroup ? `<li class="group">${esc(ing.group)}</li>` : "";
+    lastGroup = ing.group;
+    return `${head}<li><label class="${done.has(i) ? "done" : ""}"><input type="checkbox" data-i="${i}" ${done.has(i) ? "checked" : ""}> <span>${esc(scaleIngredient(ing.text, factor))}</span></label></li>`;
+  }).join("");
+}
+
+function wireIngredients(done) {
+  app.querySelectorAll(".ingredients input").forEach((c) =>
+    c.addEventListener("change", () => {
+      const i = Number(c.dataset.i);
+      c.checked ? done.add(i) : done.delete(i);
+      c.closest("label").classList.toggle("done", c.checked);
+    })
+  );
+}
+
+// ---------- Timers (started from a time in a cook-mode step) ----------
+
+const timers = [];
+let timerSeq = 0, timerTick = null, alarmCtx = null;
+
+function startTimer(label, seconds) {
+  // Sound needs to be unlocked by a tap on iPhone, so set it up now.
+  try {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (C) { alarmCtx = alarmCtx || new C(); alarmCtx.resume(); }
+  } catch { alarmCtx = null; }
+  timers.push({ id: ++timerSeq, label, end: Date.now() + seconds * 1000, done: false });
+  if (!timerTick) timerTick = setInterval(tickTimers, 500);
+}
+
+function alarm() {
+  try { navigator.vibrate && navigator.vibrate([400, 200, 400, 200, 400]); } catch {}
+  try {
+    if (!alarmCtx) return;
+    for (const d of [0, 0.5, 1, 1.5]) {
+      const o = alarmCtx.createOscillator(), g = alarmCtx.createGain();
+      o.frequency.value = 880;
+      g.gain.value = 0.25;
+      o.connect(g).connect(alarmCtx.destination);
+      o.start(alarmCtx.currentTime + d);
+      o.stop(alarmCtx.currentTime + d + 0.3);
+    }
+  } catch {}
+}
+
+function tickTimers() {
+  let running = false;
+  for (const t of timers) {
+    const left = (t.end - Date.now()) / 1000;
+    if (!t.done && left <= 0) { t.done = true; alarm(); }
+    if (!t.done) running = true;
+    const box = document.querySelector(`.timer[data-id="${t.id}"]`);
+    if (box) {
+      box.querySelector(".t").textContent = t.done ? "Done" : formatClock(left);
+      box.classList.toggle("done", t.done);
+    }
+  }
+  if (!running) { clearInterval(timerTick); timerTick = null; }
+}
+
+function timersHtml() {
+  if (!timers.length) return "";
+  return `<div class="timers-bar" role="status">${timers.map((t) => `<div class="timer ${t.done ? "done" : ""}" data-id="${t.id}">
+      <span>${esc(t.label)}</span> <strong class="t">${t.done ? "Done" : formatClock((t.end - Date.now()) / 1000)}</strong>
+      <button class="x" data-cancel="${t.id}" aria-label="Clear timer">×</button></div>`).join("")}</div>`;
+}
+
+function wireTimers(redraw) {
+  app.querySelectorAll("[data-cancel]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const i = timers.findIndex((t) => t.id === Number(b.dataset.cancel));
+      if (i >= 0) timers.splice(i, 1);
+      redraw();
+    })
+  );
 }
 
 function renderRecipe(slug) {
@@ -267,23 +360,19 @@ function renderRecipe(slug) {
   }
   document.title = r.title;
   const base = r.servings || 1;
-  let servings = base;
-  const done = new Set();
+  const v = viewFor(r);
+  const done = v.done;
   let currentStep = -1;
   let flash = "";
 
   const draw = () => {
+    const servings = v.servings;
     const factor = servings / base;
-    let lastGroup = null;
-    const ingredients = r.ingredients.map((ing, i) => {
-      const head = ing.group && ing.group !== lastGroup ? `<li class="group">${esc(ing.group)}</li>` : "";
-      lastGroup = ing.group;
-      return `${head}<li><label class="${done.has(i) ? "done" : ""}"><input type="checkbox" data-i="${i}" ${done.has(i) ? "checked" : ""}> <span>${esc(scaleIngredient(ing.text, factor))}</span></label></li>`;
-    }).join("");
     const url = safeUrl(r.source_url);
     const inList = groceries.has(r.slug);
     app.innerHTML = `
       ${nav("")}
+      ${timersHtml()}
       <article class="recipe">
         ${r.photo ? `<img class="hero" src="${esc(r.photo)}" alt="${esc(r.title)}">` : ""}
         <h1>${esc(r.title)}</h1>
@@ -291,6 +380,7 @@ function renderRecipe(slug) {
         ${r.source ? `<p class="source">From ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(r.source)}</a>` : esc(r.source)}</p>` : ""}
         ${r.intro ? `<p class="intro">${esc(r.intro)}</p>` : ""}
         ${r.my_notes.length ? `<section class="my-notes"><h2>My notes</h2><ul>${r.my_notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>` : ""}
+        ${r.steps.length ? `<a class="cook-start" href="#/r/${encodeURIComponent(r.slug)}/cook">Start cook mode<span>One step at a time, big text, screen stays on</span></a>` : ""}
         <div class="tools">
           ${r.servings ? `<div class="scaler" role="group" aria-label="Amount">
             <button data-s="-1" aria-label="Less">−</button>
@@ -311,7 +401,7 @@ function renderRecipe(slug) {
         </div>
         ${flash ? `<p class="flash">${esc(flash)}</p>` : ""}
         <h2>Ingredients</h2>
-        <ul class="ingredients">${ingredients}</ul>
+        <ul class="ingredients">${ingredientsHtml(r, factor, done)}</ul>
         <h2>Steps</h2>
         <ol class="steps">${r.steps.map((s, i) => `<li class="${i === currentStep ? "current" : ""}" data-step="${i}">${esc(s)}</li>`).join("")}</ol>
         ${r.notes.length ? `<h2>Notes</h2><ul class="notes">${r.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
@@ -321,23 +411,18 @@ function renderRecipe(slug) {
 
     app.querySelectorAll("[data-s]").forEach((b) =>
       b.addEventListener("click", () => {
-        const v = b.dataset.s;
-        if (v === "reset") servings = base;
+        const val = b.dataset.s;
+        if (val === "reset") v.servings = base;
         else {
           const step = base >= 12 ? base / 4 : base >= 4 ? 1 : 0.5;
-          servings = Math.max(step, servings + Number(v) * step);
+          v.servings = Math.max(step, v.servings + Number(val) * step);
         }
         flash = "";
         draw();
       })
     );
-    app.querySelectorAll(".ingredients input").forEach((c) =>
-      c.addEventListener("change", () => {
-        const i = Number(c.dataset.i);
-        c.checked ? done.add(i) : done.delete(i);
-        c.closest("label").classList.toggle("done", c.checked);
-      })
-    );
+    wireIngredients(done);
+    wireTimers(draw);
     app.querySelectorAll(".steps li").forEach((li) =>
       li.addEventListener("click", () => {
         const i = Number(li.dataset.step);
@@ -364,11 +449,115 @@ function renderRecipe(slug) {
       draw();
     });
     const wake = $("#wake");
-    if (wake) wake.addEventListener("click", async () => { await setWakeLock(!wakeLock); draw(); });
+    if (wake) wake.addEventListener("click", async () => { await setWakeLock(!wakeLock); wakeByCook = false; draw(); });
   };
   draw();
   window.scrollTo(0, 0);
 }
+
+// ---------- Cook mode: one step at a time ----------
+
+let cookKeys = null; // keyboard handlers while cook mode is on screen
+let hashBeforeCook = "";
+
+function stepHtml(text, stepNo) {
+  let html = "", pos = 0;
+  for (const t of findTimes(text)) {
+    html += esc(text.slice(pos, t.start));
+    html += `<button class="time" data-sec="${t.seconds}" data-label="Step ${stepNo} · ${esc(t.label)}">${esc(t.text)}</button>`;
+    pos = t.end;
+  }
+  return html + esc(text.slice(pos));
+}
+
+function renderCook(slug) {
+  const r = bySlug(slug);
+  const recipeHash = `#/r/${encodeURIComponent(slug)}`;
+  if (!r || !r.steps.length) { location.replace(recipeHash); return; }
+  document.title = `Cooking: ${r.title}`;
+  const base = r.servings || 1;
+  const v = viewFor(r);
+  if (v.cookStep >= r.steps.length) v.cookStep = 0;
+  if (!wakeLock && "wakeLock" in navigator) setWakeLock(true).then((on) => { if (on) wakeByCook = true; });
+
+  const exit = () => {
+    if (hashBeforeCook === recipeHash) history.back();
+    else location.replace(recipeHash);
+  };
+  const go = (d) => {
+    const n = v.cookStep + d;
+    if (n >= r.steps.length) return exit();
+    if (n < 0) return;
+    v.cookStep = n;
+    v.cookIngr = false;
+    draw();
+  };
+
+  const draw = () => {
+    const i = v.cookStep, n = r.steps.length, last = i === n - 1;
+    const hasTimes = findTimes(r.steps[i]).length > 0;
+    const body = v.cookIngr
+      ? `<h2>Ingredients${r.servings ? ` for ${formatNumber(v.servings)} ${esc(r.unit || "servings")}` : ""}</h2>
+         <ul class="ingredients">${ingredientsHtml(r, v.servings / base, v.done)}</ul>`
+      : `<p class="cook-step">${stepHtml(r.steps[i], i + 1)}</p>
+         ${hasTimes ? `<p class="cook-hint">Tap a time to start a timer.</p>` : ""}`;
+    app.innerHTML = `
+      <div class="cook" role="dialog" aria-label="Cook mode">
+        <header class="cook-top">
+          <button class="cook-exit" id="cook-exit" aria-label="Leave cook mode">×</button>
+          <div class="cook-title"><b>${esc(r.title)}</b><span>Step ${i + 1} of ${n}</span></div>
+          <button class="chip ${v.cookIngr ? "on" : ""}" id="cook-ingr">Ingredients</button>
+        </header>
+        <div class="cook-progress" aria-hidden="true"><span style="width:${((i + 1) / n) * 100}%"></span></div>
+        ${timersHtml()}
+        <div class="cook-body ${v.cookIngr ? "list" : ""}" id="cook-body">${body}</div>
+        <footer class="cook-nav">
+          ${v.cookIngr
+            ? `<button class="primary wide" id="cook-ingr-back">Back to step ${i + 1}</button>`
+            : `<button id="cook-back" ${i === 0 ? "disabled" : ""}>‹ Back</button>
+               <button class="primary" id="cook-next">${last ? "Done" : "Next ›"}</button>`}
+        </footer>
+      </div>`;
+
+    $("#cook-exit").addEventListener("click", exit);
+    $("#cook-ingr").addEventListener("click", () => { v.cookIngr = !v.cookIngr; draw(); });
+    const ib = $("#cook-ingr-back");
+    if (ib) ib.addEventListener("click", () => { v.cookIngr = false; draw(); });
+    const back = $("#cook-back"), next = $("#cook-next");
+    if (back) back.addEventListener("click", () => go(-1));
+    if (next) next.addEventListener("click", () => go(1));
+    wireIngredients(v.done);
+    wireTimers(draw);
+    app.querySelectorAll(".time").forEach((b) =>
+      b.addEventListener("click", () => { startTimer(b.dataset.label, Number(b.dataset.sec)); draw(); })
+    );
+
+    // Swipe left for the next step, right for the one before.
+    const area = $("#cook-body");
+    let sx = 0, sy = 0;
+    area.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    area.addEventListener("touchend", (e) => {
+      if (v.cookIngr) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    });
+  };
+  cookKeys = { next: () => go(1), back: () => go(-1), exit };
+  draw();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!cookKeys || e.target.closest?.("input, select, textarea")) return;
+  if (e.key === "ArrowRight") cookKeys.next();
+  else if (e.key === "ArrowLeft") cookKeys.back();
+  else if (e.key === "Escape") cookKeys.exit();
+});
+
+// The phone drops the screen lock when the app goes to the background; take it back in cook mode.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && cookKeys && !wakeLock) setWakeLock(true).then((on) => { if (on) wakeByCook = true; });
+});
 
 // ---------- Week plan ----------
 
@@ -468,16 +657,25 @@ function renderGroceries() {
 
 // ---------- Routing ----------
 
+let lastHash = "";
 function route() {
-  const m = location.hash.match(/^#\/r\/(.+)$/);
+  const m = location.hash.match(/^#\/r\/([^/]+)(\/cook)?$/);
   const c = location.hash.match(/^#\/c\/(.+)$/);
-  if (m) renderRecipe(decodeURIComponent(m[1]));
+  const cooking = !!(m && m[2]);
+  if (!cooking) {
+    cookKeys = null;
+    document.body.classList.remove("cooking");
+    if (wakeByCook) { wakeByCook = false; setWakeLock(false); }
+  }
+  if (cooking) { hashBeforeCook = lastHash; document.body.classList.add("cooking"); renderCook(decodeURIComponent(m[1])); }
+  else if (m) renderRecipe(decodeURIComponent(m[1]));
   else if (c) renderCategory(decodeURIComponent(c[1]));
   else if (location.hash === "#/all") renderList();
   else if (location.hash === "#/plan") renderPlan();
   else if (location.hash === "#/groceries") renderGroceries();
   else renderHome();
   if (!m) window.scrollTo(0, 0);
+  lastHash = location.hash;
 }
 
 // ---------- Start ----------
