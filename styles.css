@@ -241,3 +241,8 @@ h2 { font-size: 1.1rem; margin: 1.6em 0 0.5em; text-transform: uppercase; letter
 .timer.done { background: var(--accent); color: #fff; animation: ring 1s ease-in-out infinite; }
 .timer.done .x { color: #fff; }
 @keyframes ring { 50% { opacity: 0.6; } }
+
+/* Signed-out notice (site behind a sign-in) */
+.signin-bar { margin: 0; padding: .6em 1em; background: #fdf0e8; color: #5a2a14; font-size: .95rem; text-align: center; }
+.signin-bar a { color: inherit; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .signin-bar { background: #3a2418; color: #f6dccb; } }

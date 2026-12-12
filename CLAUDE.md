@@ -48,3 +48,10 @@ They live in the browser on each device (localStorage), not in the repo.
 - A garnish line that lists three or more known items ("cheese, avocado, sour cream and cilantro, for serving") is split so each lands in its section.
 - "Have it" moves an item to the collapsed Already have list (kept until the list is cleared); water starts there. Ticking an item is for crossing it off in the store.
 - Run `node tests/grocery.test.mjs` after changing `grocery.js` or `aisles.js`.
+
+## Hosting (moving to Vercel, Dec 2026)
+
+- Plan: Vercel project imported from this repo (framework "Other", no build command; recipes.json is committed), with Vercel Authentication on for **All Deployments**, so only Cali's signed-in Vercel account can open it. Then this repo goes private and GitHub Pages is turned off. Until both are done and checked, the rules above for a public repo still hold: no photos from recipe sites, cookbooks or scans.
+- All app paths are relative, so the site works at a domain root (Vercel) and under `/recipe-box/` (GitHub Pages).
+- `index.html` loads the manifest with `crossorigin="use-credentials"` so the sign-in cookie is sent with it.
+- `sw.js` fetches recipes.json with `redirect: "manual"`. A redirect, 401 or 403 means the sign-in ran out: it serves the saved copy with an `x-rb-signin` header and never saves the sign-in page. The app then shows a "Sign in" bar linking to `./?signin=1` (a navigation with a query string skips the cache, so it reaches Vercel's sign-in). Test: `node tests/sw.test.mjs`.

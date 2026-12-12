@@ -2,7 +2,7 @@
 // network-first so new recipes show up as soon as you're online. Photos are
 // cached the first time they're seen.
 // Bump VERSION when app files change so phones pick up the new version.
-const VERSION = "v8";
+const VERSION = "v9";
 const CACHE = `recipe-box-${VERSION}`;
 const APP_FILES = ["./", "index.html", "app.js", "scale.js", "grocery.js", "aisles.js", "categories.js", "cook.js", "styles.css", "manifest.webmanifest", "icons/icon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png",
   "art/healthy.svg", "art/weekend.svg", "art/lunch.svg", "art/cookies.svg", "art/quick.svg", "art/make-ahead.svg", "art/breads.svg", "art/everything.svg"];
@@ -23,14 +23,7 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   if (url.pathname.endsWith("/recipes.json")) {
-    e.respondWith(
-      fetch(e.request)
-        .then((res) => {
-          if (res.ok) caches.open(CACHE).then((c) => c.put(e.request, res.clone()));
-          return res;
-        })
-        .catch(() => caches.match(e.request))
-    );
+    e.respondWith(recipesNetworkFirst(e.request));
     return;
   }
   // Recipe photos: kept once seen, so they show offline too.
@@ -45,3 +38,29 @@ self.addEventListener("fetch", (e) => {
   }
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
 });
+
+// recipes.json: fresh from the network when possible, else the saved copy.
+// When the site is behind a sign-in (Vercel Authentication) and the sign-in
+// has run out, the host answers with a redirect to its sign-in page or a 401.
+// Then we keep showing the saved copy and add an x-rb-signin header so the
+// app can offer a "Sign in" link, instead of failing or caching the sign-in
+// page as if it were recipes.
+async function recipesNetworkFirst(req) {
+  let res;
+  try {
+    res = await fetch(req.url, { cache: "no-cache", credentials: "same-origin", redirect: "manual" });
+  } catch {
+    return (await caches.match(req)) || Response.error();
+  }
+  if (res.ok) {
+    const copy = res.clone();
+    caches.open(CACHE).then((c) => c.put(req, copy));
+    return res;
+  }
+  const signin = res.type === "opaqueredirect" || res.status === 401 || res.status === 403;
+  const hit = await caches.match(req);
+  if (!hit) return signin ? new Response("", { status: 401, headers: { "x-rb-signin": "1" } }) : res;
+  const headers = new Headers(hit.headers);
+  if (signin) headers.set("x-rb-signin", "1");
+  return new Response(await hit.blob(), { status: 200, headers });
+}

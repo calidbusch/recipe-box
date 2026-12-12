@@ -729,16 +729,32 @@ function route() {
 // ---------- Start ----------
 
 async function start() {
+  // Coming back from signing in: tidy the address.
+  if (/[?&]signin=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
+  let signin = false;
   try {
     const res = await fetch("recipes.json", { cache: "no-cache" });
+    signin = !!res.headers.get("x-rb-signin") || res.status === 401 || res.status === 403;
     if (!res.ok) throw new Error(res.status);
     state.recipes = (await res.json()).map((r) => ({ my_notes: [], photo: "", minutes: null, ...r }));
   } catch {
-    app.innerHTML = `<p class="empty">Couldn't load your recipes. Check your connection and reload.</p>`;
+    app.innerHTML = signin
+      ? `<p class="empty">You're signed out. <a href="./?signin=1">Sign in</a> to see your recipes.</p>`
+      : `<p class="empty">Couldn't load your recipes. Check your connection and reload.</p>`;
     return;
   }
+  if (signin) showSigninBar();
   window.addEventListener("hashchange", route);
   route();
+}
+
+// Shown when the site's sign-in has run out but saved recipes still load.
+function showSigninBar() {
+  if (document.querySelector(".signin-bar")) return;
+  const bar = document.createElement("p");
+  bar.className = "signin-bar";
+  bar.innerHTML = `You're signed out, so new recipes won't show. <a href="./?signin=1">Sign in</a>`;
+  document.body.insertBefore(bar, app);
 }
 
 if ("serviceWorker" in navigator) {
