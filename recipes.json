@@ -1628,5 +1628,108 @@
    "Make them small for guests or larger for a meal."
   ],
   "my_notes": []
+ },
+ {
+  "slug": "white-chicken-chili",
+  "title": "White Chicken Chili",
+  "source": "Lidey Heuck, NYT Cooking",
+  "source_url": "",
+  "servings": 4,
+  "unit": "servings",
+  "time": "50 min",
+  "minutes": 50,
+  "photo": "",
+  "tags": [
+   "dinner",
+   "chicken",
+   "chili",
+   "beans"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-12",
+  "intro": "A one-pot chili of cannellini beans, green chiles and shredded cooked chicken, thickened by mashing some of the beans. Saved from Cali's screenshots of the NYT Cooking page.",
+  "ingredients": [
+   {
+    "text": "2 tablespoons olive oil",
+    "group": null
+   },
+   {
+    "text": "1 large yellow onion, chopped",
+    "group": null
+   },
+   {
+    "text": "1 large jalapeño pepper, seeds and ribs removed, finely chopped",
+    "group": null
+   },
+   {
+    "text": "2 tablespoons minced garlic (about 5 cloves)",
+    "group": null
+   },
+   {
+    "text": "1 teaspoon dried oregano",
+    "group": null
+   },
+   {
+    "text": "1 teaspoon ground cumin",
+    "group": null
+   },
+   {
+    "text": "½ teaspoon sweet paprika or chili powder",
+    "group": null
+   },
+   {
+    "text": "Pinch of cayenne pepper, to taste",
+    "group": null
+   },
+   {
+    "text": "1 teaspoon kosher salt, plus more to taste (such as Diamond Crystal)",
+    "group": null
+   },
+   {
+    "text": "Freshly cracked black pepper",
+    "group": null
+   },
+   {
+    "text": "4 cups low-sodium chicken broth",
+    "group": null
+   },
+   {
+    "text": "2 (15-ounce) cans cannellini beans, rinsed and drained",
+    "group": null
+   },
+   {
+    "text": "2 (4-ounce) cans diced green chiles",
+    "group": null
+   },
+   {
+    "text": "2 ½ to 3 cups cooked shredded chicken (from 1 roast chicken or rotisserie chicken)",
+    "group": null
+   },
+   {
+    "text": "1 cup fresh or frozen corn kernels",
+    "group": null
+   },
+   {
+    "text": "Half a lime, plus lime wedges for serving",
+    "group": null
+   },
+   {
+    "text": "Shredded Cheddar or Monterey Jack cheese, pickled jalapeño slices, diced avocado, sour cream, chopped fresh cilantro and crushed tortilla chips, for serving (optional)",
+    "group": null
+   }
+  ],
+  "steps": [
+   "Warm the olive oil in a Dutch oven over medium heat. Cook the onion and jalapeño about 6 minutes, until soft. Stir in the garlic, oregano, cumin, paprika, cayenne, salt and some pepper and cook 1 minute more, until it smells fragrant.",
+   "Add the broth, the beans and the green chiles with their liquid. Bring to a boil over medium-high heat, then lower to a simmer and cook 18 to 20 minutes, stirring now and then, until the broth has cooked down by about half.",
+   "Take the pot off the heat and mash some of the beans against the side of the pot until the broth is clearly thicker.",
+   "Return the pot to medium heat, stir in the chicken and corn, and cook about 3 minutes until heated through. Squeeze the lime half over the chili, then taste and add more salt, pepper or cayenne as you like.",
+   "Serve with lime wedges and whichever toppings you like."
+  ],
+  "notes": [
+   "The recipe makes 4 to 6 servings; the app starts at 4.",
+   "Prep 10 min, cook 40 min."
+  ],
+  "my_notes": []
  }
 ]
