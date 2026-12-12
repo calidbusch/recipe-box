@@ -153,6 +153,24 @@ h2 { font-size: 1.1rem; margin: 1.6em 0 0.5em; text-transform: uppercase; letter
 .picks li .muted { flex: 1; }
 .x { border: 0; background: none; color: var(--muted); font-size: 1.4rem; line-height: 1; padding: 4px 8px; cursor: pointer; }
 .groceries small { display: block; color: var(--muted); font-size: 0.8rem; }
+.aisle { margin: 1.4em 0 0.2em; font-size: 0.95rem; }
+.g-item { display: flex; align-items: flex-start; gap: 8px; }
+.g-item > label, .g-item > .g-text { flex: 1; min-width: 0; }
+.g-item > .g-text { padding: 10px 0; }
+.g-text .amt { color: var(--muted); }
+.from { list-style: none; margin: 2px 0 0; padding: 0; color: var(--muted); font-size: 0.85rem; }
+.from li { border: 0; padding: 1px 0; }
+.from em { font-style: normal; opacity: 0.85; }
+.ingredients label.done .from { text-decoration: line-through; }
+.have-btn {
+  flex: none; margin-top: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
+}
+.have-toggle {
+  display: block; width: 100%; margin: 1.6em 0 0.4em; padding: 12px 0; border: 0; border-top: 1px solid var(--border);
+  background: none; color: var(--muted); font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+}
+.owned .g-text { color: var(--muted); }
 
 /* Home: search and category tiles */
 .home-top h1 { font-size: 1.6rem; margin: 0.5em 0 0.4em; }

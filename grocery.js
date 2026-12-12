@@ -1,9 +1,11 @@
-// Builds one shopping list from several recipes. Lines with the same unit and
-// the same ingredient name are added together ("1 tbsp olive oil" + "2 tbsp
-// olive oil" -> "3 tbsp olive oil"). Anything it can't safely add up (ranges,
-// different units) stays on its own line, so nothing is ever lost.
+// Builds one shopping list from several recipes. Each ingredient line is matched
+// to a grocery item and store section (aisles.js); lines for the same item are
+// grouped, and their amounts added up where the units allow ("1 tbsp olive oil"
+// + "2 tbsp olive oil" -> "Olive oil: 3 tbsp"). Every original line is kept with
+// the item, so nothing is ever lost.
 
 import { scaleIngredient, parseNumber, formatNumber, NUM_PATTERN } from "./scale.js";
+import { SECTIONS, itemFor } from "./aisles.js";
 
 const UNIT_ALIASES = [
   ["tsp", /^(?:tsps?|teaspoons?)$/i],
@@ -47,7 +49,8 @@ function nameKey(name) {
 
 function showUnit(unit, qty) {
   if (!unit) return "";
-  if (unit === "cup" || unit === "clove") return qty > 1 ? `${unit}s` : unit;
+  if (unit === "bunch") return qty > 1 ? "bunches" : unit;
+  if (["cup", "clove", "can", "stick", "sprig", "package", "head", "sachet"].includes(unit)) return qty > 1 ? `${unit}s` : unit;
   return unit;
 }
 
@@ -61,6 +64,9 @@ export function parseLine(text) {
   // "2 garlic cloves" reads the same as "2 cloves garlic".
   const cloves = !unit && name.match(/^(.*\S)\s+cloves?$/i);
   if (cloves) { unit = "clove"; name = cloves[1]; }
+  // "2 cans beans", "3 sticks butter", "2 sprigs thyme": the word after the number is the unit.
+  const counted = !unit && name.match(/^(cans?|sticks?|sprigs?|pkgs?|packages?|bunch(?:es)?|heads?|sachets?)\b\.?\s*(.*)$/i);
+  if (counted) { unit = counted[1].toLowerCase().replace(/^pkgs?$|^packages?$/, "package").replace(/(?:es|s)$/, "").replace(/^bunch$/, "bunch"); name = counted[2] || name; }
   return { qty: isRange ? null : parseNumber(amount), unit, name, key: nameKey(name), text };
 }
 
@@ -83,50 +89,61 @@ function formatAmount(dim, total, unit) {
   return `${n(total)}${showUnit(unit, total) ? " " + showUnit(unit, total) : ""}`;
 }
 
+// A line listing several garnishes ("Shredded cheese, sliced jalapeños, sour cream and
+// chopped cilantro, for serving") is split so each lands in its own section.
+function splitLine(text) {
+  if (/^\s*[\d½⅓⅔¼¾⅛]/.test(text) || /such as/i.test(text)) return [text];
+  const parts = text.split(/,\s*|\s+and\s+/).map((x) => x.trim()).filter(Boolean);
+  if (parts.length < 3) return [text];
+  const items = parts.map((x) => itemFor(x));
+  const known = new Set(items.filter(Boolean).map((it) => it.name));
+  if (known.size < 3) return [text];
+  const tail = parts.filter((_, i) => !items[i]).join(", ").replace(/\s*\(([^)]*)\)/g, ", $1").replace(/\s+/g, " ").trim();
+  return parts.filter((_, i) => items[i]).map((x) => (tail ? `${x}, ${tail}` : x));
+}
+
 // picks: [{ recipe, servings }]; servings may be null for recipes without a yield.
+// Returns items in store order: { key, name, section, have, text, amount, lines: [{ text, recipe }], recipes }.
+// `have` is true for things nobody shops for (water). `text` is the line to copy.
 export function buildList(picks) {
   const groups = new Map();
   for (const { recipe, servings } of picks) {
     const factor = recipe.servings && servings ? servings / recipe.servings : 1;
     for (const ing of recipe.ingredients) {
-      const p = parseLine(scaleIngredient(ing.text, factor));
-      if (!groups.has(p.key)) groups.set(p.key, []);
-      groups.get(p.key).push({ ...p, recipe: recipe.title });
+      for (const part of splitLine(scaleIngredient(ing.text, factor))) {
+        const p = parseLine(part);
+        const item = itemFor(part);
+        const key = item ? `item:${item.name}` : `line:${p.key}`;
+        if (!groups.has(key)) groups.set(key, { key, name: item ? item.name : p.name || part, section: item ? item.section : "Other", have: !!(item && item.have), entries: [] });
+        groups.get(key).entries.push({ ...p, recipe: recipe.title });
+      }
     }
   }
   const out = [];
-  for (const [key, entries] of groups) {
-    const recipesOf = (list) => [...new Set(list.map((e) => e.recipe))];
-    if (entries.length === 1) {
-      out.push({ key, text: entries[0].text, recipes: [entries[0].recipe], sort: key });
-      continue;
-    }
+  for (const g of groups.values()) {
+    const { entries } = g;
+    const lines = entries.map((e) => ({ text: e.text, recipe: e.recipe }));
+    const recipes = [...new Set(entries.map((e) => e.recipe))];
+    let amount = "";
     const numeric = entries.filter((e) => e.qty != null);
-    const other = entries.filter((e) => e.qty == null);
-    if (numeric.length) {
+    if (entries.length > 1 && numeric.length) {
       const buckets = new Map();
       for (const e of numeric) {
         const [dim, size] = DIMENSIONS[e.unit] || [`unit:${e.unit}`, 1];
         if (!buckets.has(dim)) buckets.set(dim, { total: 0, unit: e.unit });
         buckets.get(dim).total += e.qty * size;
       }
-      const amounts = [...buckets].map(([dim, b]) => formatAmount(dim, b.total, b.unit));
-      out.push({
-        key,
-        text: numeric.length === 1 ? numeric[0].text : `${amounts.join(" + ")} ${numeric[0].name}`,
-        recipes: recipesOf(numeric),
-        sort: key,
-      });
+      amount = [...buckets].map(([dim, b]) => formatAmount(dim, b.total, b.unit)).join(" + ");
+      if (numeric.length < entries.length) amount += " + more";
     }
-    // Lines without a plain amount: identical wording shows once, the rest as written.
-    const seen = new Map();
-    for (const e of other) {
-      const k = e.text.toLowerCase();
-      if (!seen.has(k)) seen.set(k, []);
-      seen.get(k).push(e);
-    }
-    let i = 0;
-    for (const list of seen.values()) out.push({ key: `${key}#${i++}`, text: list[0].text, recipes: recipesOf(list), sort: key });
+    // Lines with the very same wording (two recipes both saying "salt and pepper") show once.
+    const unique = [...new Set(lines.map((l) => l.text.toLowerCase()))];
+    const single = unique.length === 1 && !amount;
+    const text = entries.length === 1 || single ? entries[0].text : amount ? `${g.name}: ${amount}` : g.name;
+    out.push({ key: g.key, name: g.name, section: g.section, have: g.have, text, amount, lines, recipes });
   }
-  return out.sort((a, b) => a.sort.localeCompare(b.sort) || a.key.localeCompare(b.key));
+  const order = (s) => { const i = SECTIONS.indexOf(s); return i < 0 ? SECTIONS.length : i; };
+  return out.sort((a, b) => order(a.section) - order(b.section) || a.name.localeCompare(b.name));
 }
+
+export { SECTIONS };

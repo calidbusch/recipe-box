@@ -43,4 +43,8 @@ Cali's recipe app. The repo is **public** and the site is served by GitHub Pages
 
 ## Grocery list and plan
 
-They live in the browser on each device (localStorage), not in the repo. `grocery.js` combines lines with the same ingredient name, converting tsp/tbsp/cup and oz/lb; anything it can't add up stays as written. Run `node tests/grocery.test.mjs` after changing it.
+They live in the browser on each device (localStorage), not in the repo.
+- `grocery.js` builds the list: each ingredient line is matched to a grocery item and store section from `aisles.js` (the pattern that appears earliest in the line wins; ties go to the item listed first, so specific items like "chicken broth" sit above "chicken"). Lines for the same item are grouped and their amounts added where units allow (tsp/tbsp/cup, oz/lb, g/kg, counts, cans); the original lines always show under the item. Unknown lines go under Other with their own wording. When a new recipe brings an ingredient that lands in Other, add it to `aisles.js`.
+- A garnish line that lists three or more known items ("cheese, avocado, sour cream and cilantro, for serving") is split so each lands in its section.
+- "Have it" moves an item to the collapsed Already have list (kept until the list is cleared); water starts there. Ticking an item is for crossing it off in the store.
+- Run `node tests/grocery.test.mjs` after changing `grocery.js` or `aisles.js`.

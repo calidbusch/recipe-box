@@ -3,7 +3,7 @@
 // The grocery list and week plan live on this device (localStorage).
 
 import { scaleIngredient, formatNumber } from "./scale.js";
-import { buildList } from "./grocery.js";
+import { buildList, SECTIONS } from "./grocery.js";
 import { CATEGORIES, categoryByKey } from "./categories.js";
 import { findTimes, formatClock } from "./cook.js";
 
@@ -41,7 +41,14 @@ const groceries = {
     if (on) c[key] = true; else delete c[key];
     save("rb-grocery-checked", c);
   },
-  clear() { save("rb-grocery", []); save("rb-grocery-checked", {}); },
+  // Items she already has: { [itemKey]: true | false }. false overrides an item that starts as "have" (water).
+  haveMap: () => load("rb-grocery-have", {}),
+  setHave(key, on) {
+    const h = load("rb-grocery-have", {});
+    h[key] = on;
+    save("rb-grocery-have", h);
+  },
+  clear() { save("rb-grocery", []); save("rb-grocery-checked", {}); save("rb-grocery-have", {}); },
 };
 
 // Week plan: { "YYYY-MM-DD": [slug, ...] }.
@@ -603,11 +610,31 @@ function renderPlan() {
 function renderGroceries() {
   document.title = "Groceries · Recipe Box";
   let flash = "";
+  let showHave = false;
   const draw = () => {
     const picks = groceries.picks();
     const items = buildList(picks.map((p) => ({ recipe: bySlug(p.slug), servings: p.servings })));
     const checked = groceries.checked();
-    const left = items.filter((it) => !checked[it.key]).length;
+    const haveMap = groceries.haveMap();
+    const isHave = (it) => (it.key in haveMap ? haveMap[it.key] : it.have);
+    const toBuy = items.filter((it) => !isHave(it));
+    const have = items.filter(isHave);
+    const left = toBuy.filter((it) => !checked[it.key]).length;
+    const many = picks.length > 1;
+    const row = (it, owned) => {
+      const multi = it.lines.length > 1 && it.text !== it.lines[0].text;
+      const head = multi
+        ? `<strong>${esc(it.name)}</strong>${it.amount ? ` <span class="amt">${esc(it.amount)}</span>` : ""}`
+        : `${esc(it.text)}${many ? `<small>${esc(it.recipes.join(", "))}</small>` : ""}`;
+      const detail = multi ? `<ul class="from">${it.lines.map((l) => `<li>${esc(l.text)}${many ? ` <em>· ${esc(l.recipe)}</em>` : ""}</li>`).join("")}</ul>` : "";
+      const btn = owned
+        ? `<button class="have-btn" data-back="${esc(it.key)}" aria-label="Put ${esc(it.name)} back on the list">Put back</button>`
+        : `<button class="have-btn" data-have="${esc(it.key)}" aria-label="I already have ${esc(it.name)}">Have it</button>`;
+      return `<li class="g-item">${owned
+        ? `<span class="g-text">${head}${detail}</span>`
+        : `<label class="${checked[it.key] ? "done" : ""}"><input type="checkbox" data-key="${esc(it.key)}" ${checked[it.key] ? "checked" : ""}><span class="g-text">${head}${detail}</span></label>`}${btn}</li>`;
+    };
+    const sections = SECTIONS.map((sec) => [sec, toBuy.filter((it) => it.section === sec)]).filter(([, list]) => list.length);
     app.innerHTML = `
       ${nav("groceries")}
       <header class="top"><h1>Groceries</h1>${items.length ? `<p class="count">${left} left</p>` : ""}</header>
@@ -621,11 +648,15 @@ function renderGroceries() {
           <button class="chip" id="copy">Copy list</button>
           <button class="chip" id="clear">Clear list</button>
         </div>
+        <p class="hint">Tick things off as you shop. Tap “Have it” for anything you already have at home.</p>
         ${flash ? `<p class="flash">${esc(flash)}</p>` : ""}
-        <ul class="ingredients groceries">${items.map((it) => `
-          <li><label class="${checked[it.key] ? "done" : ""}"><input type="checkbox" data-key="${esc(it.key)}" ${checked[it.key] ? "checked" : ""}>
-            <span>${esc(it.text)}${picks.length > 1 ? `<small>${esc(it.recipes.join(", "))}</small>` : ""}</span></label></li>`).join("")}
-        </ul>` : `<p class="empty">Nothing here yet. Tap “Add to grocery list” on a recipe, or add a week from Plan.</p>`}
+        ${sections.map(([sec, list]) => `
+          <h2 class="aisle">${esc(sec)}</h2>
+          <ul class="ingredients groceries">${list.map((it) => row(it, false)).join("")}</ul>`).join("")}
+        ${have.length ? `
+          <button class="have-toggle" id="have-toggle" aria-expanded="${showHave}">Already have (${have.length}) ${showHave ? "▴" : "▾"}</button>
+          ${showHave ? `<ul class="ingredients groceries owned">${have.map((it) => row(it, true)).join("")}</ul>` : ""}` : ""}
+      ` : `<p class="empty">Nothing here yet. Tap “Add to grocery list” on a recipe, or add a week from Plan.</p>`}
     `;
     app.querySelectorAll(".picks .x").forEach((b) =>
       b.addEventListener("click", () => { groceries.remove(b.dataset.slug); flash = ""; draw(); })
@@ -636,13 +667,30 @@ function renderGroceries() {
         c.closest("label").classList.toggle("done", c.checked);
         const now = groceries.checked();
         const n = app.querySelector(".top .count");
-        if (n) n.textContent = `${items.filter((it) => !now[it.key]).length} left`;
+        if (n) n.textContent = `${toBuy.filter((it) => !now[it.key]).length} left`;
       })
     );
+    app.querySelectorAll("[data-have]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const it = items.find((x) => x.key === b.dataset.have);
+        groceries.setHave(b.dataset.have, true);
+        flash = `Moved ${it ? it.name.toLowerCase() : "that"} to Already have.`;
+        draw();
+      })
+    );
+    app.querySelectorAll("[data-back]").forEach((b) =>
+      b.addEventListener("click", () => { groceries.setHave(b.dataset.back, false); flash = ""; draw(); })
+    );
+    const ht = $("#have-toggle");
+    if (ht) ht.addEventListener("click", () => { showHave = !showHave; draw(); });
     const copy = $("#copy");
     if (copy) copy.addEventListener("click", async () => {
       const now = groceries.checked();
-      const text = items.filter((it) => !now[it.key]).map((it) => `- ${it.text}`).join("\n");
+      const text = sections
+        .map(([sec, list]) => [sec, list.filter((it) => !now[it.key])])
+        .filter(([, list]) => list.length)
+        .map(([sec, list]) => `${sec}\n${list.map((it) => `- ${it.text}`).join("\n")}`)
+        .join("\n\n");
       try { await navigator.clipboard.writeText(text); flash = "Copied. Paste it into Notes or Reminders."; }
       catch { flash = "Couldn't copy on this phone."; }
       draw();
