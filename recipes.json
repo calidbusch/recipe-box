@@ -558,6 +558,79 @@
   "my_notes": []
  },
  {
+  "slug": "ham-and-swiss-quiche",
+  "title": "Ham and Swiss Quiche",
+  "source": "Sydney Oland, Serious Eats",
+  "source_url": "",
+  "servings": 6,
+  "unit": "servings",
+  "time": "1 hr 10 min (includes 20 min cooling)",
+  "minutes": 70,
+  "photo": "",
+  "tags": [
+   "brunch",
+   "eggs",
+   "ham",
+   "make-ahead"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-12",
+  "intro": "Browned cubes of ham steak and grated Swiss cheese in a simple egg custard. The author likes it best at room temperature, so it can be made the night before. Saved from the PDF Cali sent.",
+  "ingredients": [
+   {
+    "text": "1 recipe pie crust (see note)",
+    "group": null
+   },
+   {
+    "text": "1 tablespoon butter",
+    "group": null
+   },
+   {
+    "text": "1/2 pound ham steak, cut into 1/2 inch cubes",
+    "group": null
+   },
+   {
+    "text": "4 large eggs, beaten",
+    "group": null
+   },
+   {
+    "text": "1 cup milk",
+    "group": null
+   },
+   {
+    "text": "1 teaspoon whole grain mustard",
+    "group": null
+   },
+   {
+    "text": "1 teaspoon Worcestershire sauce",
+    "group": null
+   },
+   {
+    "text": "Kosher salt and freshly ground black pepper",
+    "group": null
+   },
+   {
+    "text": "1 cup grated Swiss cheese",
+    "group": null
+   }
+  ],
+  "steps": [
+   "Set a rack in the middle of the oven and heat it to 350°F. Roll out the pie dough, fit it into a pie dish, trim the edges and keep it in the fridge until you're ready to fill it.",
+   "Melt the butter in a medium skillet over medium-high heat. Add the ham and cook about 4 minutes, tossing often, until it's browned all over. Take it off the heat and let it cool.",
+   "In a large bowl, whisk the eggs, milk, mustard and Worcestershire together, and season with salt and pepper.",
+   "Once the ham is cool, spread it over the bottom of the crust and top it with the Swiss cheese. Pour the egg mixture over them.",
+   "Bake 30 to 40 minutes, until the quiche is puffed and lightly browned and the center jiggles just a little when you shake the dish.",
+   "Let it cool at least 20 minutes before slicing. It's good at room temperature or cold from the fridge."
+  ],
+  "notes": [
+   "Pie crust: use your favorite recipe, or Serious Eats' pie crust with the sugar left out. That recipe makes enough for two quiches, so halve it or freeze the extra half, wrapped tightly in plastic, for up to 3 months.",
+   "The recipe doesn't give a pan size. Several reviewers on the page said the filling didn't fill a 9-inch pie plate and suggested making about 1.5 times the filling for one.",
+   "Special equipment: pie pan, medium skillet."
+  ],
+  "my_notes": []
+ },
+ {
   "slug": "homemade-flour-tortillas",
   "title": "Homemade Flour Tortillas",
   "source": "Food52 (AngelinaLaRue)",
@@ -1141,6 +1214,118 @@
    "The author weighs flour at 142 g a cup and uses Gold Medal all-purpose. Low-protein flours like White Lily behave differently.",
    "Glaze: add more powdered sugar to thicken, or water or rum to thin. The author uses 2 tablespoons rum, or 1 rum plus 1 water. Glaze is adapted from Ottolenghi and Goh's \"Sweet\".",
    "Store in the fridge, but eat at room temperature."
+  ],
+  "my_notes": []
+ },
+ {
+  "slug": "shrimp-tostadas",
+  "title": "Shrimp Tostadas",
+  "source": "Maria Lichty, Two Peas and Their Pod",
+  "source_url": "",
+  "servings": 4,
+  "unit": "servings",
+  "time": "30 min",
+  "minutes": 30,
+  "photo": "",
+  "tags": [
+   "dinner",
+   "shrimp",
+   "mexican",
+   "healthy"
+  ],
+  "rating": null,
+  "made": [],
+  "added": "2026-12-12",
+  "intro": "Oven-crisped corn tortillas topped with smashed avocado, chili-lime shrimp, red cabbage, pickled red onions, cilantro, cotija and jalapeño ranch. Makes 8 tostadas. Saved from the PDF Cali sent.",
+  "ingredients": [
+   {
+    "text": "8 corn tortillas",
+    "group": "For the tostadas"
+   },
+   {
+    "text": "Avocado oil spray",
+    "group": "For the tostadas"
+   },
+   {
+    "text": "Kosher salt, to taste",
+    "group": "For the tostadas"
+   },
+   {
+    "text": "1- pound raw shrimp peeled, deveined, and tails removed",
+    "group": "For the shrimp"
+   },
+   {
+    "text": "Juice and zest of 1 lime",
+    "group": "For the shrimp"
+   },
+   {
+    "text": "1 teaspoon chili powder",
+    "group": "For the shrimp"
+   },
+   {
+    "text": "1/2 teaspoon smoked paprika",
+    "group": "For the shrimp"
+   },
+   {
+    "text": "1/2 teaspoon ground cumin",
+    "group": "For the shrimp"
+   },
+   {
+    "text": "1/2 teaspoon garlic powder",
+    "group": "For the shrimp"
+   },
+   {
+    "text": "1/4 teaspoon onion powder",
+    "group": "For the shrimp"
+   },
+   {
+    "text": "1 teaspoon kosher salt",
+    "group": "For the shrimp"
+   },
+   {
+    "text": "1/4 teaspoon black pepper",
+    "group": "For the shrimp"
+   },
+   {
+    "text": "2 tablespoons avocado oil or olive oil",
+    "group": "For the shrimp"
+   },
+   {
+    "text": "2 avocados",
+    "group": "For the toppings"
+   },
+   {
+    "text": "Shredded red cabbage",
+    "group": "For the toppings"
+   },
+   {
+    "text": "Pickled red onions",
+    "group": "For the toppings"
+   },
+   {
+    "text": "Chopped cilantro",
+    "group": "For the toppings"
+   },
+   {
+    "text": "Cotija cheese",
+    "group": "For the toppings"
+   },
+   {
+    "text": "Jalapeño ranch, for drizzling",
+    "group": "For the toppings"
+   }
+  ],
+  "steps": [
+   "Heat the oven to 425°F. Spray both sides of each tortilla generously with oil, sprinkle with salt and lay them in a single layer on a large baking sheet. Bake 6 minutes, flip them, and bake 3 to 5 minutes more until crisp. Watch them so they don't burn.",
+   "Pat the shrimp dry with paper towels and put them in a large bowl. Add the lime zest and juice, chili powder, smoked paprika, cumin, garlic powder, onion powder, salt and pepper, and stir until every shrimp is coated.",
+   "Heat the oil in a large skillet over medium-high heat. Add the shrimp and cook 5 to 8 minutes, turning now and then, until cooked through. Take them off the heat as soon as they're opaque and lightly golden.",
+   "Right before serving, mash the avocados with a fork in a small bowl and spread them over the tostada shells.",
+   "Top with the shrimp, cabbage, pickled onions, cilantro and cotija, drizzle with jalapeño ranch, and serve right away."
+  ],
+  "notes": [
+   "The jalapeño ranch and pickled red onions are their own recipes on Two Peas and Their Pod. The author says her creamy cilantro lime dressing or cilantro lime vinaigrette works in place of the ranch.",
+   "Serve with rice and refried beans, or set out the toppings so everyone builds their own.",
+   "Storing: cooked shrimp keeps 2 days in the fridge; the ranch keeps 5 days; pickled onions keep a few weeks in a jar in the fridge; baked shells keep up to a week airtight at room temperature. Keep cabbage and cilantro separate, and smash the avocado the day you eat it, with plastic wrap pressed on top."
   ],
   "my_notes": []
  },
