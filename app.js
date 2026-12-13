@@ -5,7 +5,7 @@
 import { scaleIngredient, formatNumber } from "./scale.js";
 import { buildList, SECTIONS } from "./grocery.js";
 import { CATEGORIES, categoryByKey } from "./categories.js";
-import { findTimes, formatClock } from "./cook.js";
+import { findTimes, formatClock, cookIngredients } from "./cook.js";
 
 const state = { recipes: [], query: "", tag: "", quick: "" };
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -278,10 +278,13 @@ function viewFor(r) {
   return views.get(r.slug);
 }
 
-function ingredientsHtml(r, factor, done) {
+// `only`: list just these ingredient indexes, with no group headings (cook mode's
+// "For this step").
+function ingredientsHtml(r, factor, done, only = null) {
   let lastGroup = null;
   return r.ingredients.map((ing, i) => {
-    const head = ing.group && ing.group !== lastGroup ? `<li class="group">${esc(ing.group)}</li>` : "";
+    if (only && !only.includes(i)) return "";
+    const head = !only && ing.group && ing.group !== lastGroup ? `<li class="group">${esc(ing.group)}</li>` : "";
     lastGroup = ing.group;
     return `${head}<li><label class="${done.has(i) ? "done" : ""}"><input type="checkbox" data-i="${i}" ${done.has(i) ? "checked" : ""}> <span>${esc(scaleIngredient(ing.text, factor))}</span></label></li>`;
   }).join("");
@@ -485,6 +488,7 @@ function renderCook(slug) {
   const base = r.servings || 1;
   const v = viewFor(r);
   if (v.cookStep >= r.steps.length) v.cookStep = 0;
+  const perStep = cookIngredients(r);
   if (!wakeLock && "wakeLock" in navigator) setWakeLock(true).then((on) => { if (on) wakeByCook = true; });
 
   const exit = () => {
@@ -507,13 +511,17 @@ function renderCook(slug) {
       ? `<h2>Ingredients${r.servings ? ` for ${formatNumber(v.servings)} ${esc(r.unit || "servings")}` : ""}</h2>
          <ul class="ingredients">${ingredientsHtml(r, v.servings / base, v.done)}</ul>`
       : `<p class="cook-step">${stepHtml(r.steps[i], i + 1)}</p>
-         ${hasTimes ? `<p class="cook-hint">Tap a time to start a timer.</p>` : ""}`;
+         ${hasTimes ? `<p class="cook-hint">Tap a time to start a timer.</p>` : ""}
+         ${perStep[i].length ? `<section class="cook-uses" aria-label="Ingredients for this step">
+           <h3>For this step</h3>
+           <ul class="ingredients">${ingredientsHtml(r, v.servings / base, v.done, perStep[i])}</ul>
+         </section>` : ""}`;
     app.innerHTML = `
       <div class="cook" role="dialog" aria-label="Cook mode">
         <header class="cook-top">
           <button class="cook-exit" id="cook-exit" aria-label="Leave cook mode">×</button>
           <div class="cook-title"><b>${esc(r.title)}</b><span>Step ${i + 1} of ${n}</span></div>
-          <button class="chip ${v.cookIngr ? "on" : ""}" id="cook-ingr">Ingredients</button>
+          <button class="chip ${v.cookIngr ? "on" : ""}" id="cook-ingr">All ingredients</button>
         </header>
         <div class="cook-progress" aria-hidden="true"><span style="width:${((i + 1) / n) * 100}%"></span></div>
         ${timersHtml()}

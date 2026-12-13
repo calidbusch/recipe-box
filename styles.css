@@ -220,6 +220,10 @@ h2 { font-size: 1.1rem; margin: 1.6em 0 0.5em; text-transform: uppercase; letter
 .cook-body.list h2 { margin-top: 0.4em; }
 .cook-step { font-size: clamp(1.5rem, 5.5vw, 2.2rem); line-height: 1.4; margin: 0; }
 .cook-hint { color: var(--muted); font-size: 0.95rem; margin: 18px 0 0; }
+.cook-uses { margin-top: 24px; padding-top: 12px; border-top: 2px solid var(--border); }
+.cook-uses h3 { margin: 0 0 4px; font-size: 0.95rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.cook-uses .ingredients { font-size: 1.15rem; }
+.cook-uses .ingredients li:last-child { border-bottom: 0; }
 .time {
   font: inherit; color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 8px;
   padding: 0 6px; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px;

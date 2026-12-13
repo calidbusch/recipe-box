@@ -32,7 +32,8 @@ Cali's recipe app. The repo is **public** and the site is served by GitHub Pages
 
 ## Cook mode
 
-- Every recipe with steps has a "Start cook mode" button: `#/r/<slug>/cook` shows one step at a time in big text, with Back/Next buttons, swipe and arrow keys, an Ingredients toggle (scaled to the servings on the recipe page, ticks shared), and the screen kept on.
+- Every recipe with steps has a "Start cook mode" button: `#/r/<slug>/cook` shows one step at a time in big text, with Back/Next buttons, swipe and arrow keys, a "For this step" list under each step (the ingredients that step uses, with amounts at the current servings), an "All ingredients" toggle (ticks shared with the recipe page), and the screen kept on.
+- "For this step" comes from `cookIngredients()` in cook.js, which finds each ingredient's name in the step's words (steps are in our own words, so name the ingredients plainly, as the list does). A step that says "whisk the dressing" or "for the frosting" gets that whole part the first time. Check new recipes' steps in cook mode; `tests/cook.test.mjs` covers the tricky cases.
 - Times in a step ("10 minutes", "25 to 35 minutes", "1 hour") become buttons that start a timer (`cook.js`, lower number of a range). Write step times as digits plus minutes/hours so this keeps working. Run `node tests/cook.test.mjs` after changing `cook.js`.
 
 ## Photos
