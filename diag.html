@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>diag</title>
+<pre id="o">running…</pre>
+<script>
+const o = document.getElementById("o"); const log = (m) => { o.textContent += "\n" + m; };
+o.textContent = "UA: " + navigator.userAgent + "\nSW controller: " + !!navigator.serviceWorker?.controller;
+window.addEventListener("error", (e) => log("ERROR " + e.message + " @" + e.filename + ":" + e.lineno));
+(async () => {
+  for (const f of ["scale.js","grocery.js","aisles.js","categories.js","cook.js","app.js"]) {
+    try { await import("./" + f + "?diag=" + Date.now()); log("ok import " + f); }
+    catch (e) { log("FAIL import " + f + ": " + e.name + ": " + e.message); }
+  }
+  try { const ks = await caches.keys(); log("caches: " + ks.join(", ")); } catch (e) { log("caches err " + e.message); }
+  try { const r = await fetch("recipes.json?d=" + Date.now()); log("recipes.json " + r.status + " " + (await r.text()).length); } catch (e) { log("recipes fetch " + e.message); }
+  log("done");
+})();
+</script>
