@@ -738,7 +738,7 @@ function route() {
 
 async function start() {
   // Coming back from signing in: tidy the address.
-  if (/[?&]signin=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
+  if (/[?&](signin|fresh)=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
   let signin = false;
   try {
     const res = await fetch("recipes.json", { cache: "no-cache" });
@@ -746,6 +746,7 @@ async function start() {
     if (!res.ok) throw new Error(res.status);
     state.recipes = (await res.json()).map((r) => ({ my_notes: [], photo: "", minutes: null, ...r }));
   } catch {
+    window.__rbStarted = true;
     app.innerHTML = signin
       ? `<p class="empty">You're signed out. <a href="./?signin=1">Sign in</a> to see your recipes.</p>`
       : `<p class="empty">Couldn't load your recipes. Check your connection and reload.</p>`;
@@ -754,6 +755,7 @@ async function start() {
   if (signin) showSigninBar();
   window.addEventListener("hashchange", route);
   route();
+  window.__rbStarted = true;
 }
 
 // Shown when the site's sign-in has run out but saved recipes still load.

@@ -14,6 +14,31 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // If the app can't start (a bad update or a stale saved copy), say so and
+    // offer a reset instead of leaving a blank or stuck screen.
+    (function () {
+      var shown = false;
+      function show(why) {
+        if (shown || window.__rbStarted) return;
+        shown = true;
+        var app = document.getElementById("app");
+        if (!app) return;
+        app.innerHTML = '<div class="empty"><p>The app didn\'t finish loading.</p>' +
+          '<p><button type="button" id="rb-reset" class="primary">Reset and reload</button></p>' +
+          '<p class="muted small">' + String(why || "").replace(/[<&]/g, "") + '</p></div>';
+        document.getElementById("rb-reset").onclick = function () {
+          var jobs = [];
+          if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+          if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+          Promise.all(jobs).catch(function () {}).then(function () { location.replace(location.pathname + "?fresh=" + Date.now()); });
+        };
+      }
+      window.addEventListener("error", function (e) { show(e.message); });
+      window.addEventListener("unhandledrejection", function (e) { show(e.reason && e.reason.message || e.reason); });
+      setTimeout(function () { show("It took too long to start."); }, 15000);
+    })();
+  </script>
   <script type="module" src="app.js"></script>
 </head>
 <body>
