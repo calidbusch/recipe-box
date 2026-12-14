@@ -2,7 +2,7 @@
 // network-first so new recipes show up as soon as you're online. Photos are
 // cached the first time they're seen.
 // Bump VERSION when app files change so phones pick up the new version.
-const VERSION = "v11";
+const VERSION = "v12";
 const CACHE = `recipe-box-${VERSION}`;
 const APP_FILES = ["./", "index.html", "app.js", "scale.js", "grocery.js", "aisles.js", "categories.js", "cook.js", "styles.css", "manifest.webmanifest", "icons/icon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png",
   "art/healthy.svg", "art/weekend.svg", "art/lunch.svg", "art/cookies.svg", "art/quick.svg", "art/make-ahead.svg", "art/breads.svg", "art/everything.svg"];
@@ -36,8 +36,36 @@ self.addEventListener("fetch", (e) => {
     );
     return;
   }
+  if (e.request.mode === "navigate") {
+    e.respondWith(openPage(e.request));
+    return;
+  }
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
 });
+
+// Opening the app: the newest page when online and signed in, else the saved
+// one. A redirect (the sign-in has run out) or no network falls back to the
+// saved page, which then offers a "Sign in" link, so the screen is never
+// blank. Safari shows a blank page for a saved page marked as redirected, so
+// the saved copy is always handed back as a fresh response.
+async function openPage(req) {
+  const saved = async () => {
+    const hit = (await caches.match(req, { ignoreSearch: true })) || (await caches.match("./")) || (await caches.match("index.html"));
+    return hit ? new Response(await hit.blob(), { status: 200, headers: hit.headers }) : null;
+  };
+  if (/[?&]signin=/.test(new URL(req.url).search)) return fetch(req);
+  try {
+    const res = await fetch(req, { redirect: "manual", cache: "no-cache" });
+    if (res.ok && !res.redirected) {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put("./", copy));
+      return res;
+    }
+    return (await saved()) || res;
+  } catch {
+    return (await saved()) || Response.error();
+  }
+}
 
 // recipes.json: fresh from the network when possible, else the saved copy.
 // When the site is behind a sign-in (Vercel Authentication) and the sign-in

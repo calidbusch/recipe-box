@@ -1,17 +1,18 @@
-// Checks the service worker's recipes.json handling, including what happens
-// when the site's sign-in has run out. Run: node tests/sw.test.mjs
+// Checks the service worker's recipes.json handling and how it opens the
+// app, including what happens when the site's sign-in has run out. Run: node tests/sw.test.mjs
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import assert from "node:assert/strict";
 
 const src = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
 const ORIGIN = "https://recipes.example";
+const key = (req) => new URL(typeof req === "string" ? req : req.url, ORIGIN + "/").href;
 
 function load(netResult) {
   const store = new Map();
   const listeners = {};
   const cache = {
-    put: async (req, res) => { store.set(typeof req === "string" ? req : req.url, res); },
+    put: async (req, res) => { store.set(key(req), res); },
     addAll: async () => {},
   };
   const ctx = {
@@ -21,15 +22,19 @@ function load(netResult) {
       open: async () => cache,
       keys: async () => [],
       delete: async () => true,
-      match: async (req) => store.get(typeof req === "string" ? req : req.url)?.clone(),
+      match: async (req, opts) => {
+        const k = key(req);
+        const hit = store.get(k) || (opts?.ignoreSearch ? store.get(k.split("?")[0]) : undefined);
+        return hit?.clone();
+      },
     },
     fetch: async () => { if (netResult instanceof Error) throw netResult; return netResult; },
     Response, Headers, URL, Promise,
   };
   vm.createContext(ctx);
   vm.runInContext(src, ctx);
-  return { store, fire: (url) => new Promise((resolve) => {
-    listeners.fetch({ request: { url, method: "GET" }, respondWith: (p) => resolve(p) });
+  return { store, fire: (url, mode = "cors") => new Promise((resolve) => {
+    listeners.fetch({ request: { url, method: "GET", mode }, respondWith: (p) => resolve(p) });
   }) };
 }
 
@@ -74,5 +79,32 @@ const saved = () => new Response('[{"slug":"saved"}]', { headers: { "content-typ
   sw.store.set(URL_JSON, saved());
   await sw.fire(URL_JSON);
   assert.equal((await sw.store.get(URL_JSON).json())[0].slug, "saved");
+}
+const PAGE = ORIGIN + "/";
+const savedPage = () => new Response("<p>saved page</p>", { headers: { "content-type": "text/html" } });
+// 6. Opening the app online and signed in: the newest page, and it gets saved.
+{
+  const sw = load(new Response("<p>new page</p>"));
+  sw.store.set(PAGE, savedPage());
+  const res = await sw.fire(PAGE, "navigate");
+  assert.equal(await res.text(), "<p>new page</p>");
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(await sw.store.get(PAGE).clone().text(), "<p>new page</p>");
+}
+// 7. Opening the app signed out: the saved page, not a blank screen.
+{
+  const sw = load({ type: "opaqueredirect", ok: false, status: 0 });
+  sw.store.set(PAGE, savedPage());
+  const res = await sw.fire(PAGE + "?source=homescreen", "navigate");
+  assert.equal(res.status, 200);
+  assert.equal(res.redirected, false);
+  assert.equal(await res.text(), "<p>saved page</p>");
+}
+// 8. Opening the app offline: the saved page.
+{
+  const sw = load(new TypeError("offline"));
+  sw.store.set(PAGE, savedPage());
+  const res = await sw.fire(PAGE, "navigate");
+  assert.equal(await res.text(), "<p>saved page</p>");
 }
 console.log("sw tests passed");
