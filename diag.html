@@ -1,17 +1,17 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>diag</title>
-<pre id="o">running…</pre><main id="app"></main>
+<pre id="o">running…</pre>
 <script>
 const o = document.getElementById("o"); const log = (m) => { o.textContent += "\n" + m; };
-o.textContent = "UA: " + navigator.userAgent + "\nSW controller: " + !!navigator.serviceWorker?.controller;
-window.addEventListener("error", (e) => log("ERROR " + e.message + " @" + e.filename + ":" + e.lineno));
-window.addEventListener("unhandledrejection", (e) => log("REJECT " + (e.reason && (e.reason.stack || e.reason))));
+const t0 = performance.now(); const ms = () => Math.round(performance.now() - t0) + "ms";
+o.textContent = "SW controller: " + !!navigator.serviceWorker?.controller;
 (async () => {
-  for (const f of ["scale.js","grocery.js","aisles.js","categories.js","cook.js","app.js"]) {
-    try { await import("./" + f + "?diag=" + Date.now()); log("ok import " + f); }
-    catch (e) { log("FAIL import " + f + ": " + e.name + ": " + e.message); }
+  try { const rs = await navigator.serviceWorker.getRegistrations(); log("regs: " + rs.map((r) => r.scope + " a=" + !!r.active + " i=" + !!r.installing + " w=" + !!r.waiting).join("; ")); } catch (e) { log("regs err " + e.message); }
+  for (const f of ["app.js","cook.js","scale.js","grocery.js","aisles.js","categories.js","styles.css","manifest.webmanifest","sw.js","recipes.json"]) {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 10000);
+    try { const r = await fetch(f, { signal: ctl.signal }); const t = await r.text(); log(f + " " + r.status + " " + t.length + " " + (r.headers.get("content-type")||"") + " " + ms()); }
+    catch (e) { log("FAIL " + f + " " + e.name + " " + ms()); }
+    clearTimeout(tm);
   }
-  try { const ks = await caches.keys(); log("caches: " + ks.join(", ")); } catch (e) { log("caches err " + e.message); }
-  try { const r = await fetch("recipes.json?d=" + Date.now()); log("recipes.json " + r.status + " " + (await r.text()).length); } catch (e) { log("recipes fetch " + e.message); }
-  setTimeout(() => log("app html: " + document.getElementById("app").innerHTML.slice(0, 300) + "\ndone"), 4000);
+  log("done");
 })();
 </script>
